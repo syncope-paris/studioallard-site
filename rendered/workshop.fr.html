@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html><head><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script><style>x-dc{display:none!important}</style><script src="/__vendor/react.production.min.js"></script><script src="/__vendor/react-dom.production.min.js"></script>
+<style id="__dc-atomics">.fx{display:flex}.col{display:flex;flex-direction:column}.grid{display:grid}.ac{align-items:center}.jc{justify-content:center}.jb{justify-content:space-between}.f1{flex:1}.noshrink{flex-shrink:0}.wrap{flex-wrap:wrap}.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}.fw8{font-weight:800}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.fs15{font-size:15px}.fs16{font-size:16px}.fs20{font-size:20px}.fs22{font-size:22px}.upper{text-transform:uppercase}.tc{text-align:center}.nowrap{white-space:nowrap}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}.m0{margin:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.posrel{position:relative}.posabs{position:absolute}.round{border-radius:50%}.ohide{overflow:hidden}.bbox{box-sizing:border-box}.pointer{cursor:pointer}.w100{width:100%}.b0{border:none}</style><style></style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com" data-dc-tpl="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-dc-tpl="2"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet" data-dc-tpl="3"><style data-dc-tpl="4">
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f4f2ee;color:#141210;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.62}
+  ::selection{background:#141210;color:#f4f2ee}
+  details.ws{border-top:1px solid rgba(255,255,255,.28)}
+  details.ws:last-of-type{border-bottom:1px solid rgba(255,255,255,.28)}
+  details.ws>summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,2.28vw,38px);color:#fff}
+  details.ws>summary::-webkit-details-marker{display:none}
+  details.ws>summary .chev{font-style:normal;font-size:clamp(26px,2.47vw,42px);line-height:1;transition:transform .3s ease;color:rgba(255,255,255,.75)}
+  details.ws[open]>summary .chev{transform:rotate(45deg)}
+  details.ws>.body{padding:0 0 22px}
+</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="workshop"><div data-dc-tpl="5" style="min-height: 100vh; display: flex; flex-direction: column; padding-top: 120px; position: relative;">
+  <header data-dc-tpl="6" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; background: rgba(244, 242, 238, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(20, 18, 16, 0.09);">
+    <a data-dc-tpl="7" href="index.dc.html" aria-label="Studio Allard" style="display: flex; align-items: center;"><img data-dc-tpl="8" src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block;"></a>
+    <nav data-dc-tpl="9" style="display: flex; align-items: center; gap: 34px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+      <a data-dc-tpl="10" href="academie.dc.html"><span class="sc-interp">Académie</span></a>
+      <a data-dc-tpl="11" href="Tirages.dc.html"><span class="sc-interp">Édition</span></a>
+      <a data-dc-tpl="12" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      <span data-dc-tpl="13" style="display: flex; gap: 8px; letter-spacing: 0.12em;"><a data-dc-tpl="14" style="font-weight: 700; opacity: 1;">FR</a><span data-dc-tpl="15" style="opacity: 0.4;">/</span><a data-dc-tpl="16" style="font-weight: 400; opacity: 0.55;">EN</a></span>
+    </nav>
+  </header>
+
+  <section data-dc-tpl="17" style="padding: 80px 44px 0px; max-width: 1200px; margin: 0px auto; width: 100%;">
+    <nav data-dc-tpl="18" style="margin-bottom: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;">
+      <a data-dc-tpl="19" href="academie.dc.html" style="color: rgb(138, 131, 120);">‹ <span class="sc-interp">Académie</span></a>
+      <div data-dc-tpl="20" style="display: inline-flex; align-items: center; gap: 4px; padding: 5px; background: rgb(239, 236, 230); border: 1px solid rgba(20, 18, 16, 0.08); border-radius: 999px;">
+        <a data-dc-tpl="21" href="conference.dc.html" class="scp0" style="padding: 10px 22px; border-radius: 999px; color: rgb(107, 102, 94); white-space: nowrap;"><span class="sc-interp">Conférence</span></a>
+        <a data-dc-tpl="22" href="workshop.dc.html" style="padding: 10px 22px; border-radius: 999px; background: rgb(20, 18, 16); color: rgb(244, 242, 238); white-space: nowrap;"><span class="sc-interp">Workshop &amp; cours particuliers</span></a>
+        <a data-dc-tpl="23" href="lecon.dc.html" class="scp0" style="padding: 10px 22px; border-radius: 999px; color: rgb(107, 102, 94); white-space: nowrap;"><span class="sc-interp">La leçon de photographie</span></a>
+      </div>
+    </nav>
+    <p data-dc-tpl="24" style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px 18px;"><span class="sc-interp">Transmission</span></p>
+    <h1 data-dc-tpl="25" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(44px, 4.18vw, 70px); line-height: 0.98; margin: 0px;"><span class="sc-interp">Workshop &amp; Cours Particulier</span></h1>
+    <p data-dc-tpl="26" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: clamp(22px, 2.09vw, 35px); max-width: 760px; margin: 30px 0px 0px; text-wrap: pretty;"><span class="sc-interp">Apprendre la lumière du cinéma — le clair-obscur des grands maîtres, un savoir-faire qui ne se transmet plus depuis soixante ans.</span></p>
+  </section><section data-dc-tpl="27" style="padding: 77px 44px 80px; max-width: 1560px; margin: 0px auto; width: 100%;">
+    <p data-dc-tpl="28" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(22px, 2.09vw, 35px); line-height: 1.5; max-width: 860px; margin: 0px; text-wrap: pretty; color: rgb(20, 18, 16); border-left: 3px solid rgb(117, 17, 17); padding-left: 30px;"><span class="sc-interp">Photographe et ancien directeur artistique du Studio Harcourt, Pierre-Anthony Allard transmet sa science de la lumière en studio. En groupe ou en tête-à-tête, en français ou en anglais, pour débutants passionnés comme pour photographes confirmés qui souhaitent parfaire leur maîtrise du portrait en clair-obscur, avec ce rendu cinéma des années 30.</span></p>
+  </section><section data-dc-tpl="29" style="padding: 65px 44px 75px; margin: 0px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2px; overflow: visible; border-radius: 0px; width: 100%;">
+    <div data-dc-tpl="30" style="padding: 44px 40px; background-color: rgb(135, 19, 19); display: flex; flex-direction: column;">
+      <p data-dc-tpl="31" style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin: 0px 0px 18px;">01</p>
+      <h2 data-dc-tpl="32" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: 34px; margin: 0px 0px 16px; color: rgb(255, 255, 255);"><span class="sc-interp">Workshop</span></h2>
+      <p data-dc-tpl="33" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 18px; text-wrap: pretty; color: rgba(255, 255, 255, 0.9); text-align: justify;"><span class="sc-interp">Une ou deux journées en petit groupe autour de la lumière de studio : théorie, démonstration et pratique du portrait en clair-obscur.</span></p>
+
+      <details data-dc-tpl="34" class="ws">
+        <summary data-dc-tpl="35"><span class="sc-interp">Programme 1 jour*</span><span data-dc-tpl="36" class="chev">+</span></summary>
+        <ul data-dc-tpl="37" class="body" style="list-style: none; padding: 0px; margin: 0px; font-size: clamp(14px, 1.33vw, 22px); line-height: 1.6; color: rgba(255, 255, 255, 0.9);">
+          <li data-dc-tpl="39" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Introduction sur les outils du cinéma.</span></li><li data-dc-tpl="39" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Rencontre entre la lumière du jour de Vermeer et le clair-obscur de Rembrandt. Deux maîtres du XVIIᵉ siècle.</span></li><li data-dc-tpl="39" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Des extraits de films mythiques. Arrêts sur images pour comprendre l’éclairage. La règle des 3 points.</span></li><li data-dc-tpl="39" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Prise de vues en lumière continue sur plateau avec projecteurs Fresnel. Chaque intervenant réalise une image en tant que « Photographe » et « Modèle ».</span></li>
+        </ul>
+      </details>
+      <details data-dc-tpl="40" class="ws">
+        <summary data-dc-tpl="41"><span class="sc-interp">Programme 2 jours*</span><span data-dc-tpl="42" class="chev">+</span></summary>
+        <div data-dc-tpl="43" class="body">
+          <p data-dc-tpl="44" style="font-size: clamp(13px, 1.24vw, 21px); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.7); margin: 0px 0px 14px;"><span class="sc-interp">Programme 1 jour +</span></p>
+          <ul data-dc-tpl="45" style="list-style: none; padding: 0px; margin: 0px; font-size: clamp(14px, 1.33vw, 22px); line-height: 1.6; color: rgba(255, 255, 255, 0.9);">
+            <li data-dc-tpl="47" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Projection et analyse des prises de vues des intervenants réalisées en jour 1.</span></li><li data-dc-tpl="47" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Séance de rattrapage pour les perfectionnistes (le sentiment de la lumière ne s’apprend pas en un jour).</span></li><li data-dc-tpl="47" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Book et histoire du parcours du Photographe.</span></li><li data-dc-tpl="47" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Résumé des notions parcourues.</span></li><li data-dc-tpl="47" style="margin: 0px 0px 12px; padding-left: 16px; text-indent: -16px; text-wrap: pretty;">—&nbsp;<span class="sc-interp">Remise du certificat.</span></li>
+          </ul>
+        </div>
+      </details>
+      <p data-dc-tpl="48" style="margin: auto 0px 0px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.28); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);"><span class="sc-interp">À partir de</span><span data-dc-tpl="49" style="display: block; margin-top: 8px; font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: 30px; letter-spacing: 0px; text-transform: none; color: rgb(255, 255, 255);"><span class="sc-interp">1 350 €</span></span></p>
+    </div>
+    <div data-dc-tpl="50" style="padding: 44px 40px; background-color: rgb(164, 37, 19); display: flex; flex-direction: column;">
+      <p data-dc-tpl="51" style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin: 0px 0px 18px;">02</p>
+      <h2 data-dc-tpl="52" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: 34px; margin: 0px 0px 16px; color: rgb(255, 255, 255);"><span class="sc-interp">Cours Particulier</span></h2>
+      <p data-dc-tpl="53" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 18px; text-wrap: pretty; color: rgba(255, 255, 255, 0.9); text-align: justify;"><span class="sc-interp">Un accompagnement sur mesure, en tête-à-tête, adapté à votre niveau et à vos projets photographiques. Au studio ou à distance.</span></p>
+      
+      <details data-dc-tpl="54" class="ws">
+        <summary data-dc-tpl="55"><span class="sc-interp">En savoir plus</span><span data-dc-tpl="56" class="chev">+</span></summary>
+        <ul data-dc-tpl="57" class="body" style="list-style: none; padding: 0px; margin: 0px;">
+          <li data-dc-tpl="59" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 22px; text-wrap: pretty; color: rgb(255, 255, 255); text-align: justify;"><span class="sc-interp">Vous aurez l’occasion de vivre un moment privilégié avec l’ancien directeur artistique et photographe du célèbre Studio Harcourt. Pierre-Anthony Allard vous révélera les secrets de son parcours photographique.</span></li><li data-dc-tpl="59" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 22px; text-wrap: pretty; color: rgb(255, 255, 255); text-align: justify;"><span class="sc-interp">Vous apprendrez le mystère de la lumière des anciens maîtres du cinéma, leurs pinceaux de lumière d’une époque oubliée.</span></li><li data-dc-tpl="59" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 22px; text-wrap: pretty; color: rgb(255, 255, 255); text-align: justify;"><span class="sc-interp">Un moment intime en gants blancs pour redécouvrir le tirage papier argentique ou en encres pigmentaires.</span></li>
+        </ul>
+      </details>
+      <p data-dc-tpl="60" style="margin: auto 0px 0px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.28); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);"><span class="sc-interp">À partir de</span><span data-dc-tpl="61" style="display: block; margin-top: 8px; font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: 30px; letter-spacing: 0px; text-transform: none; color: rgb(255, 255, 255);"><span class="sc-interp">800 €</span></span></p>
+    </div>
+  </section><section data-dc-tpl="62" style="padding: 0px 44px 96px; max-width: 1560px; margin: 0px auto; width: 100%; height: 258px;">
+    <div data-dc-tpl="63" style="position: relative; overflow: hidden; padding: 101px 50px 37px; display: flex; flex-flow: column; align-items: center; justify-content: center; text-align: center; color: rgb(244, 242, 238); z-index: 1; top: 0px; height: 190px;">
+        
+        <p data-dc-tpl="64" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: clamp(24px, 2.28vw, 38px); max-width: 760px; margin: 0px 0px 28px; text-wrap: pretty; color: rgb(9, 9, 9);">Venez apprendre le sentiment de la lumière</p><a data-dc-tpl="65" href="mailto:pierre-anthony@studioallard.com?subject=Workshop%20%2F%20Cours%20particulier" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 15px 34px; color: rgb(255, 255, 255); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; background-color: rgb(117, 18, 17);"><span class="sc-interp">Réserver</span></a>
+    </div>
+  </section><section data-dc-tpl="66" style="padding: 48px 0px 24px; margin: 0px; width: 100%;">
+    <div data-dc-tpl="67" style="display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0px 44px 18px; position: relative; width: 100%;">
+      
+        <figure data-dc-tpl="69" style="scroll-snap-align: start; flex: 0 0 auto; margin: 0px; width: min(90vw, 620px);">
+          <img data-dc-tpl="70" src="assets/ws/duo.webp" alt="En tête-à-tête, dans la lumière" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: rgb(20, 18, 16); height: 100%;">
+        </figure>
+      
+        <figure data-dc-tpl="69" style="scroll-snap-align: start; flex: 0 0 auto; margin: 0px; width: min(90vw, 620px);">
+          <img data-dc-tpl="70" src="assets/ws/jacques.webp" alt="Séance portrait" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: rgb(20, 18, 16); height: 100%;">
+        </figure>
+      
+        <figure data-dc-tpl="69" style="scroll-snap-align: start; flex: 0 0 auto; margin: 0px; width: min(90vw, 620px);">
+          <img data-dc-tpl="70" src="assets/ws/groupe-cameras.webp" alt="Workshop, en groupe" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: rgb(20, 18, 16); height: 100%;">
+        </figure>
+      
+        <figure data-dc-tpl="69" style="scroll-snap-align: start; flex: 0 0 auto; margin: 0px; width: min(90vw, 620px);">
+          <img data-dc-tpl="70" src="assets/ws/groupe-ecran.webp" alt="Débrief des images en groupe" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: rgb(20, 18, 16); height: 100%;">
+        </figure>
+      
+    </div>
+  </section>
+
+  
+
+  
+
+  <section data-dc-tpl="71" style="padding: 63px 44px 83px; max-width: 1200px; margin: 0px auto; width: 100%;">
+    <div data-dc-tpl="72" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgb(20, 18, 16); color: rgb(244, 242, 238); align-items: stretch;">
+      <div data-dc-tpl="73" style="position: relative; overflow: hidden; min-height: 340px; background: rgb(13, 11, 10);">
+        <img data-dc-tpl="74" src="https://doqlaulqdumyhrcl.public.blob.vercel-storage.com/courses/displayPictures/img-Xs5dhOtMYmNJrjlse6XFnf0Hxkcers" alt="Mettre en lumière un portrait : le rendu cinéma" loading="lazy" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div data-dc-tpl="75" style="padding: 48px 44px; display: flex; flex-direction: column; justify-content: center;">
+        <p data-dc-tpl="76" style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(201, 161, 90); margin: 0px 0px 18px;"><span class="sc-interp">La leçon en ligne</span></p>
+        <h2 data-dc-tpl="77" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(30px, 2.85vw, 48px); line-height: 1.08; margin: 0px 0px 18px;"><span class="sc-interp">Mettre en lumière un portrait : le rendu cinéma</span></h2>
+        <p data-dc-tpl="78" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; margin: 0px 0px 22px; text-wrap: pretty; color: rgba(244, 242, 238, 0.82); text-align: justify;"><span class="sc-interp">La masterclass complète de Pierre-Anthony Allard sur Empara : apprivoisez la lumière du studio pour réaliser des portraits en clair-obscur, avec ce rendu cinéma des années 30 — à suivre à votre rythme, où que vous soyez.</span></p>
+        <p data-dc-tpl="79" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.6); margin: 0px 0px 30px;"><span class="sc-interp">6 h de vidéos · 1 678 élèves · 5/5</span></p>
+        <a data-dc-tpl="80" href="https://www.empara.fr/cours/portrait-rendu-cinema" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-block; padding: 15px 34px; background: rgb(201, 161, 90); color: rgb(20, 18, 16); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;"><span class="sc-interp">Voir le cours en ligne</span></a>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <footer data-dc-tpl="81" style="margin-top: auto; color: rgb(207, 201, 191); padding: 70px 44px 40px; background-color: rgb(117, 17, 17);">
+    <div data-dc-tpl="82" style="max-width: 1560px; margin: 0px auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start;">
+      <div data-dc-tpl="83">
+        <img data-dc-tpl="84" src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1);">
+        <p data-dc-tpl="85" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.7; margin: 16px 0px 0px; max-width: 300px; opacity: 0.72;"><span class="sc-interp">Studio photo professionnel spécialisé dans le portrait, l’événementiel et le reportage, en France et à l’étranger.</span></p>
+      </div>
+      <div data-dc-tpl="86" style="display: flex; flex-direction: column; gap: 8px; font-size: clamp(13px, 1.24vw, 21px);">
+        <a data-dc-tpl="87" href="mailto:pierre-anthony@studioallard.com">pierre-anthony@studioallard.com</a>
+        <a data-dc-tpl="88" href="tel:+33613840023">+33 6 13 84 00 23</a>
+        <span data-dc-tpl="89" style="opacity: 0.6;">Paris — Normandie</span>
+      </div>
+      <nav data-dc-tpl="90" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="91" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Pages</span></span>
+        <a data-dc-tpl="92" href="academie.dc.html"><span class="sc-interp">Académie</span></a>
+        <a data-dc-tpl="93" href="Tirages.dc.html"><span class="sc-interp">Édition</span></a>
+        <a data-dc-tpl="94" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      </nav>
+      <nav data-dc-tpl="95" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="96" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Suivre</span></span>
+        <a data-dc-tpl="97" href="https://www.saatchiart.com/" target="_blank" rel="noopener">Saatchi Art ↗</a>
+        <a data-dc-tpl="98" href="https://www.facebook.com/pierreanthonyallardphotographe/" target="_blank" rel="noopener">Facebook</a>
+        <a data-dc-tpl="99" href="http://instagram.com/pierreanthonyallard" target="_blank" rel="noopener">Instagram</a>
+        <a data-dc-tpl="100" href="http://vimeo.com/user64439293" target="_blank" rel="noopener">Vimeo</a>
+        <a data-dc-tpl="101" href="https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div data-dc-tpl="102" style="max-width: 1560px; margin: 11px auto 0px; padding-top: 12px; border-top: 1px solid rgba(244, 242, 238, 0.12); font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; padding-bottom: 0px;">© <span class="sc-interp">2026</span> Studio Allard — Pierre-Anthony Allard · <span class="sc-interp">Tirages en vente exclusivement sur Saatchi Art</span></div>
+  </footer></div></div></div>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { lang: 'fr' };
+  componentDidMount(){ try{ const l=localStorage.getItem('sa-lang'); if(l&&l!==this.state.lang) this.setState({lang:l}); }catch(e){} }
+  setLang(l){ try{ localStorage.setItem('sa-lang', l); }catch(e){} this.setState({lang:l}); }
+  renderVals(){
+    const fr = {
+      navAcademie:'Académie', navPhoto:'Photographie', navEditions:'Éditions', navTirages:'Tirages', navEdition:'Édition', navContact:'Contact', navGalerie:'Galerie', navFormats:'Formats', navApropos:'À propos', footerAcademie:'Académie Allard',
+      subConf:'Conférence', subWorkshop:'Workshop & cours particuliers', subLecon:'La leçon de photographie',
+      kicker:'Transmission', pageTitle:'Workshop & Cours Particulier',
+      lede:'Apprendre la lumière du cinéma — le clair-obscur des grands maîtres, un savoir-faire qui ne se transmet plus depuis soixante ans.',
+      intro:"Photographe et ancien directeur artistique du Studio Harcourt, Pierre-Anthony Allard transmet sa science de la lumière en studio. En groupe ou en tête-à-tête, en français ou en anglais, pour débutants passionnés comme pour photographes confirmés qui souhaitent parfaire leur maîtrise du portrait en clair-obscur, avec ce rendu cinéma des années 30.",
+      wsTitle:'Workshop', wsBody:'Une ou deux journées en petit groupe autour de la lumière de studio : théorie, démonstration et pratique du portrait en clair-obscur.',
+      wsP1Title:'Programme 1 jour*',
+      wsProg1:[
+        'Introduction sur les outils du cinéma.',
+        'Rencontre entre la lumière du jour de Vermeer et le clair-obscur de Rembrandt. Deux maîtres du XVIIᵉ siècle.',
+        'Des extraits de films mythiques. Arrêts sur images pour comprendre l’éclairage. La règle des 3 points.',
+        'Prise de vues en lumière continue sur plateau avec projecteurs Fresnel. Chaque intervenant réalise une image en tant que « Photographe » et « Modèle ».'
+      ],
+      wsP2Title:'Programme 2 jours*', wsP2Plus:'Programme 1 jour +',
+      wsProg2:[
+        'Projection et analyse des prises de vues des intervenants réalisées en jour 1.',
+        'Séance de rattrapage pour les perfectionnistes (le sentiment de la lumière ne s’apprend pas en un jour).',
+        'Book et histoire du parcours du Photographe.',
+        'Résumé des notions parcourues.',
+        'Remise du certificat.'
+      ],
+      cpTitle:'Cours Particulier', cpBody:'Un accompagnement sur mesure, en tête-à-tête, adapté à votre niveau et à vos projets photographiques. Au studio ou à distance.',
+      cpL1:'En tête-à-tête', cpL2:'Sur mesure', cpL3:'Au studio ou à distance', cpMore:'En savoir plus',
+      priceFrom:'À partir de', wsPrice:'1 350 €', cpPrice:'800 €',
+      onlineKicker:'La leçon en ligne', onlineTitle:'Mettre en lumière un portrait : le rendu cinéma',
+      onlineBody:'La masterclass complète de Pierre-Anthony Allard sur Empara : apprivoisez la lumière du studio pour réaliser des portraits en clair-obscur, avec ce rendu cinéma des années 30 — à suivre à votre rythme, où que vous soyez.',
+      onlineMeta:'6 h de vidéos · 1 678 élèves · 5/5', onlineCta:'Voir le cours en ligne',
+      cpParas:[
+        'Vous aurez l’occasion de vivre un moment privilégié avec l’ancien directeur artistique et photographe du célèbre Studio Harcourt. Pierre-Anthony Allard vous révélera les secrets de son parcours photographique.',
+        'Vous apprendrez le mystère de la lumière des anciens maîtres du cinéma, leurs pinceaux de lumière d’une époque oubliée.',
+        'Un moment intime en gants blancs pour redécouvrir le tirage papier argentique ou en encres pigmentaires.'
+      ],
+      galLabel:'En atelier', ctaLine:' le sentiment de la lumière.',
+      book:'Réserver', contactUs:'Contactez-nous',
+      reconstructed:'⚠ Contenu reconstruit — la page workshop d’origine n’a pas pu être récupérée. À valider / compléter.',
+      footerBlurb:'Studio photo professionnel spécialisé dans le portrait, l’événementiel et le reportage, en France et à l’étranger.',
+      footerPages:'Pages', footerFollow:'Suivre', footerSaatchi:'Tirages en vente exclusivement sur Saatchi Art'
+    };
+    const en = {
+      navAcademie:'Academy', navPhoto:'Photography', navEditions:'Éditions', navTirages:'Prints', navEdition:'Editions', navContact:'Contact', navGalerie:'Gallery', navFormats:'Formats', navApropos:'About', footerAcademie:'Allard Academy',
+      subConf:'Lecture', subWorkshop:'Workshop & private course', subLecon:'The photography lesson',
+      kicker:'Transmission', pageTitle:'Workshop & Private Course',
+      lede:'Learn the light of cinema — the chiaroscuro of the great masters, a craft that has not been passed on in sixty years.',
+      intro:'Photographer and former art director of Studio Harcourt, Pierre-Anthony Allard passes on his science of studio light. In a group or one-to-one, in French or English, for passionate beginners as well as accomplished photographers looking to perfect chiaroscuro portraiture with that 1930s cinematic rendering.',
+      wsTitle:'Workshop', wsBody:'A day or two in a small group around studio light: theory, demonstration and practice of the chiaroscuro portrait.',
+      wsP1Title:'One-day programme*',
+      wsProg1:[
+        'Introduction to the tools of cinema.',
+        'Where Vermeer’s daylight meets Rembrandt’s chiaroscuro — two masters of the 17th century.',
+        'Extracts from legendary films. Freeze-frames to understand the lighting. The three-point rule.',
+        'Shooting in continuous light on set with Fresnel spotlights. Each participant creates an image as both “Photographer” and “Model”.'
+      ],
+      wsP2Title:'Two-day programme*', wsP2Plus:'One-day programme +',
+      wsProg2:[
+        'Screening and analysis of the participants’ shots taken on day one.',
+        'A catch-up session for perfectionists (the feeling of light is not learnt in a day).',
+        'The photographer’s portfolio and the story of his journey.',
+        'Summary of the concepts covered.',
+        'Award of the certificate.'
+      ],
+      cpTitle:'Private Course', cpBody:'Tailor-made, one-to-one guidance, adapted to your level and your photographic projects.',
+      cpL1:'One-to-one', cpL2:'Tailor-made', cpL3:'At the studio or remote', cpMore:'Read more',
+      priceFrom:'From', wsPrice:'€1,350', cpPrice:'€800',
+      onlineKicker:'The online lesson', onlineTitle:'Lighting a portrait: the cinema look',
+      onlineBody:'Pierre-Anthony Allard’s full masterclass on Empara: tame studio light to craft chiaroscuro portraits with that 1930s cinematic rendering — at your own pace, wherever you are.',
+      onlineMeta:'6 hrs of video · 1,678 students · 5/5', onlineCta:'View the online course',
+      cpParas:[
+        'You will share a privileged moment with the former art director and photographer of the famous Studio Harcourt. Pierre-Anthony Allard will reveal the secrets of his photographic journey.',
+        'You will learn the mystery of the light of the old cinema masters — their brushes of light from a forgotten era.',
+        'An intimate moment in white gloves to rediscover silver gelatin or pigment-ink printing.'
+      ],
+      galLabel:'In the studio', ctaLine:'Come and find the feeling of light.',
+      book:'Book', contactUs:'Contact us',
+      reconstructed:'⚠ Reconstructed content — the original workshop page could not be retrieved. To be reviewed / completed.',
+      footerBlurb:'Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.',
+      footerPages:'Pages', footerFollow:'Follow', footerSaatchi:'Prints for sale exclusively on Saatchi Art'
+    };
+    const shots = [
+      {src:'assets/ws/duo.webp', alt: this.state.lang==='en'?'One-to-one, in the light':'En tête-à-tête, dans la lumière'},
+      {src:'assets/ws/jacques.webp', alt: this.state.lang==='en'?'Portrait session':'Séance portrait'},
+      {src:'assets/ws/groupe-cameras.webp', alt: this.state.lang==='en'?'Workshop, in group':'Workshop, en groupe'},
+      {src:'assets/ws/groupe-ecran.webp', alt: this.state.lang==='en'?'Reviewing the images together':'Débrief des images en groupe'}
+    ];
+    const lang = this.state.lang==='en'?'en':'fr';
+    const on='font-weight:700;opacity:1', off='font-weight:400;opacity:.55';
+    return { t: lang==='en'?en:fr, year:new Date().getFullYear(), shots,
+      setFr:()=>this.setLang('fr'), setEn:()=>this.setLang('en'),
+      frStyle: lang==='fr'?on:off, enStyle: lang==='en'?on:off };
+  }
+}
+</script>
+
+
+</body></html>

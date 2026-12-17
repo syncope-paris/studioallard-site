@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html><head><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script><style>x-dc{display:none!important}</style><script src="/__vendor/react.production.min.js"></script><script src="/__vendor/react-dom.production.min.js"></script>
+<style id="__dc-atomics">.fx{display:flex}.col{display:flex;flex-direction:column}.grid{display:grid}.ac{align-items:center}.jc{justify-content:center}.jb{justify-content:space-between}.f1{flex:1}.noshrink{flex-shrink:0}.wrap{flex-wrap:wrap}.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}.fw8{font-weight:800}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.fs15{font-size:15px}.fs16{font-size:16px}.fs20{font-size:20px}.fs22{font-size:22px}.upper{text-transform:uppercase}.tc{text-align:center}.nowrap{white-space:nowrap}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}.m0{margin:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.posrel{position:relative}.posabs{position:absolute}.round{border-radius:50%}.ohide{overflow:hidden}.bbox{box-sizing:border-box}.pointer{cursor:pointer}.w100{width:100%}.b0{border:none}</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com" data-dc-tpl="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-dc-tpl="2"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet" data-dc-tpl="3"><style data-dc-tpl="4">
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f4f2ee;color:#141210;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.62}
+  .feat:hover{opacity:1}
+  .feat:hover img{transform:scale(1.05);filter:brightness(.82)!important}
+  ::selection{background:#141210;color:#f4f2ee}
+</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="index"><div data-dc-tpl="5" style="min-height: 100vh; display: flex; flex-direction: column;">
+  <header data-dc-tpl="6" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; color: rgb(244, 242, 238);">
+    <a data-dc-tpl="7" href="index.dc.html" aria-label="Studio Allard" style="display: flex; align-items: center;"><img data-dc-tpl="8" src="assets/logo.webp" alt="Studio Allard" style="height: 44px; width: 258px; display: block; filter: brightness(0) invert(1);"></a>
+    <nav data-dc-tpl="9" style="display: flex; align-items: center; gap: 34px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+      <a data-dc-tpl="10" href="academie.dc.html"><span class="sc-interp">Academy</span></a>
+      <a data-dc-tpl="11" href="Tirages.dc.html"><span class="sc-interp">Editions</span></a>
+      <a data-dc-tpl="12" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      <span data-dc-tpl="13" style="display: flex; gap: 8px; font-size: 11px; letter-spacing: 0.12em;">
+        <a data-dc-tpl="14" style="font-weight: 400; opacity: 0.55;">FR</a>
+        <span data-dc-tpl="15" style="opacity: 0.4;">/</span>
+        <a data-dc-tpl="16" style="font-weight: 700; opacity: 1;">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section data-dc-tpl="17" style="position: relative; height: 100vh; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden;">
+    <img data-dc-tpl="18" src="./new-york-mrp6w59h-99eh.webp" alt="Portrait Studio Allard" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.82);">
+    <div data-dc-tpl="19" style="position: absolute; inset: 0px; background: linear-gradient(rgba(10, 8, 7, 0.45) 0%, rgba(10, 8, 7, 0.08) 40%, rgba(10, 8, 7, 0.72) 100%);"></div>
+    <div data-dc-tpl="20" style="position: relative; z-index: 2; padding: 0px 44px 8vh; color: rgb(244, 242, 238); max-width: 1100px;">
+      <p data-dc-tpl="21" style="font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; margin: 0px 0px 22px; opacity: 0.85;"><span class="sc-interp">Portrait · Reportage · Cinematic light</span></p>
+      
+      <p data-dc-tpl="22" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: clamp(20px, 1.9vw, 32px); margin: 26px 0px 0px; max-width: 640px; opacity: 0.92; text-wrap: pretty; width: 692px; height: 38px;"><span class="sc-interp">The light of cinema, captured by Pierre-Anthony Allard.</span></p>
+    </div>
+    <a data-dc-tpl="23" href="#intro" style="position: absolute; z-index: 2; right: 44px; bottom: 8vh; color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; display: flex; align-items: center; gap: 10px;"><span class="sc-interp">Explore</span><span data-dc-tpl="24" style="display: inline-block; width: 40px; height: 1px; background: rgb(244, 242, 238);"></span></a>
+  </section>
+
+  <section data-dc-tpl="25" id="intro" style="padding: clamp(120px, 9vw, 220px) clamp(44px, 5vw, 140px); max-width: 1900px; width: 92vw; margin: 0px auto; scroll-margin-top: 0px;">
+    <p data-dc-tpl="26" style="font-size: clamp(11px, 1vw, 20px); letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px clamp(28px, 2vw, 44px);"><span class="sc-interp">The studio</span></p>
+    <p data-dc-tpl="27" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 3.6vw, 76px); line-height: 1.28; margin: 0px; font-weight: 400; text-wrap: pretty;"><span class="sc-interp">Former art director and photographer at Studio Harcourt from 1984 to 2007, Pierre-Anthony Allard now runs his own studio, where the greatest figures of this world and anonymous faces alike come for his legendary mastery of light.</span></p>
+  </section>
+
+  <section data-dc-tpl="28" style="padding: 0px clamp(44px, 5vw, 140px) 120px; max-width: 2400px; width: 96vw; margin: 0px auto;">
+    <div data-dc-tpl="29" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28vw), 1fr)); gap: 2px; background: rgba(20, 18, 16, 0.1);">
+      <a data-dc-tpl="30" href="academie.dc.html" class="feat" style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+        <img data-dc-tpl="31" src="https://images.squarespace-cdn.com/content/v1/54b7a017e4b04c160a23c773/1528538760964-N0H2OXRQMVNVGFFX29EJ/20180303_214516_jpn_paa_30-30.jpg?format=1000w" alt="" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: transform 0.9s, filter 0.6s;">
+        <div data-dc-tpl="32" style="position: absolute; inset: 0px; padding: clamp(34px, 2.6vw, 56px); display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
+          <h3 data-dc-tpl="33" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(34px, 3.2vw, 66px); margin: 0px 0px 10px;"><span class="sc-interp">Academy</span></h3>
+          <p data-dc-tpl="34" style="font-size: clamp(15px, 1.35vw, 30px); line-height: 1.6; margin: 0px; opacity: 0.85; max-width: 34vw;"><span class="sc-interp">Lecture-performance, workshops and private courses on light.</span></p>
+        </div>
+      </a>
+      <a data-dc-tpl="35" href="Tirages.dc.html" class="feat" style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+        <img data-dc-tpl="36" src="assets/editions/elephant.webp" alt="" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); transition: transform 0.9s, filter 0.6s;">
+        <div data-dc-tpl="37" style="position: absolute; inset: 0px; padding: clamp(34px, 2.6vw, 56px); display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
+          <h3 data-dc-tpl="38" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(34px, 3.2vw, 66px); margin: 0px 0px 10px;"><span class="sc-interp">Editions</span></h3>
+          <p data-dc-tpl="39" style="font-size: clamp(15px, 1.35vw, 30px); line-height: 1.6; margin: 0px; opacity: 0.85; max-width: 34vw;"><span class="sc-interp">Signed and numbered fine art prints, made to enter your collection.</span></p>
+        </div>
+      </a>
+      <a data-dc-tpl="40" href="contact.dc.html" class="feat" style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+        <img data-dc-tpl="41" src="./prise-de-vue-sans-titre-9565-mrradr45-ya1v.webp" alt="" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); transition: transform 0.9s, filter 0.6s;">
+        <div data-dc-tpl="42" style="position: absolute; inset: 0px; padding: clamp(34px, 2.6vw, 56px); display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
+          <h3 data-dc-tpl="43" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(34px, 3.2vw, 66px); margin: 0px 0px 10px;"><span class="sc-interp">Contact</span></h3>
+          <p data-dc-tpl="44" style="font-size: clamp(15px, 1.35vw, 30px); line-height: 1.6; margin: 0px; opacity: 0.85; max-width: 34vw;"><span class="sc-interp">Book a session, a talk or an event.</span></p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  
+
+  <section data-dc-tpl="45" style="padding: 0px; margin: 0px; width: 100%;">
+    
+  </section><footer data-dc-tpl="46" style="margin-top: auto; color: rgb(207, 201, 191); padding: 70px 44px 40px; background-color: rgb(117, 17, 17);">
+    <div data-dc-tpl="47" style="max-width: 1560px; margin: 0px auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start;">
+      <div data-dc-tpl="48">
+        <img data-dc-tpl="49" src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1);">
+        <p data-dc-tpl="50" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.7; margin: 16px 0px 0px; max-width: 300px; opacity: 0.72;"><span class="sc-interp">Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.</span></p>
+      </div>
+      <div data-dc-tpl="51" style="display: flex; flex-direction: column; gap: 8px; font-size: clamp(13px, 1.24vw, 21px);">
+        <a data-dc-tpl="52" href="mailto:pierre-anthony@studioallard.com">pierre-anthony@studioallard.com</a>
+        <a data-dc-tpl="53" href="tel:+33613840023">+33 6 13 84 00 23</a>
+        <span data-dc-tpl="54" style="opacity: 0.6;">Paris — Normandie</span>
+      </div>
+      <nav data-dc-tpl="55" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="56" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Pages</span></span>
+        <a data-dc-tpl="57" href="academie.dc.html"><span class="sc-interp">Academy</span></a>
+        <a data-dc-tpl="58" href="Tirages.dc.html"><span class="sc-interp">Editions</span></a>
+        <a data-dc-tpl="59" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      </nav>
+      <nav data-dc-tpl="60" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="61" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Follow</span></span>
+        <a data-dc-tpl="62" href="https://www.saatchiart.com/" target="_blank" rel="noopener">Saatchi Art ↗</a>
+        <a data-dc-tpl="63" href="https://www.facebook.com/pierreanthonyallardphotographe/" target="_blank" rel="noopener">Facebook</a>
+        <a data-dc-tpl="64" href="http://instagram.com/pierreanthonyallard" target="_blank" rel="noopener">Instagram</a>
+        <a data-dc-tpl="65" href="http://vimeo.com/user64439293" target="_blank" rel="noopener">Vimeo</a>
+        <a data-dc-tpl="66" href="https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div data-dc-tpl="67" style="max-width: 1560px; margin: 11px auto 0px; padding-top: 12px; border-top: 1px solid rgba(244, 242, 238, 0.12); font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; padding-bottom: 0px;">© <span class="sc-interp">2026</span> Studio Allard — Pierre-Anthony Allard · <span class="sc-interp">Prints for sale exclusively on Saatchi Art</span></div>
+  </footer></div></div></div>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { lang: 'fr' };
+  componentDidMount(){ try{ const l=localStorage.getItem('sa-lang'); if(l&&l!==this.state.lang) this.setState({lang:l}); }catch(e){} }
+  setLang(l){ try{ localStorage.setItem('sa-lang', l); }catch(e){} this.setState({lang:l}); }
+  renderVals(){
+    const fr = {
+      navAcademie:'Académie', navPhoto:'Photographie', navEditions:'Éditions', navEdition:'Édition', navContact:'Contact',
+      heroKicker:'Tirages édition limitée · workshop · Conférences',
+      heroTagline:'La lumière du cinéma, capturée par Pierre-Anthony Allard.',
+      scroll:'Découvrir', introTitle:'Le studio',
+      introBody:"Ancien directeur artistique et photographe du Studio Harcourt de 1984 à 2007, Pierre-Anthony Allard dirige aujourd'hui son propre studio, où les plus grands de ce monde comme les anonymes viennent chercher son savoir-faire mythique de la lumière.",
+      card1Title:'Édition', card1Body:'Tirages d’art signés et numérotés, à faire entrer dans votre collection.',
+      card2Title:'Académie', card2Body:'Conférence-spectacle, workshops et cours particuliers autour de la lumière.',
+      card3Title:'Contact', card3Body:'Réservez une séance, une intervention ou un événement.',
+      onlineKicker:'La leçon en ligne', onlineTitle:'Mettre en lumière un portrait : le rendu cinéma',
+      onlineBody:'La masterclass complète de Pierre-Anthony Allard sur Empara : apprivoisez la lumière du studio pour réaliser des portraits en clair-obscur, avec ce rendu cinéma des années 30 — à suivre à votre rythme, où que vous soyez.',
+      onlineMeta:'6 h de vidéos · 1 678 élèves · 5/5', onlineCta:'Voir le cours en ligne',
+      footerBlurb:'Studio photo professionnel spécialisé dans le portrait, l’événementiel et le reportage, en France et à l’étranger.',
+      footerPages:'Pages', footerFollow:'Suivre', footerSaatchi:'Tirages en vente exclusivement sur Saatchi Art'
+    };
+    const en = {
+      navAcademie:'Academy', navPhoto:'Photography', navEditions:'Éditions', navEdition:'Editions', navContact:'Contact',
+      heroKicker:'Portrait · Reportage · Cinematic light',
+      heroTagline:'The light of cinema, captured by Pierre-Anthony Allard.',
+      scroll:'Explore', introTitle:'The studio',
+      introBody:'Former art director and photographer at Studio Harcourt from 1984 to 2007, Pierre-Anthony Allard now runs his own studio, where the greatest figures of this world and anonymous faces alike come for his legendary mastery of light.',
+      card1Title:'Editions', card1Body:'Signed and numbered fine art prints, made to enter your collection.',
+      card2Title:'Academy', card2Body:'Lecture-performance, workshops and private courses on light.',
+      card3Title:'Contact', card3Body:'Book a session, a talk or an event.',
+      onlineKicker:'The online lesson', onlineTitle:'Lighting a portrait: the cinema look',
+      onlineBody:'Pierre-Anthony Allard’s full masterclass on Empara: tame studio light to craft chiaroscuro portraits with that 1930s cinematic rendering — at your own pace, wherever you are.',
+      onlineMeta:'6 hrs of video · 1,678 students · 5/5', onlineCta:'View the online course',
+      footerBlurb:'Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.',
+      footerPages:'Pages', footerFollow:'Follow', footerSaatchi:'Prints for sale exclusively on Saatchi Art'
+    };
+    const lang = this.state.lang === 'en' ? 'en' : 'fr';
+    const on = 'font-weight:700;opacity:1', off = 'font-weight:400;opacity:.55';
+    return {
+      t: lang==='en'?en:fr, year: new Date().getFullYear(),
+      setFr: ()=>this.setLang('fr'), setEn: ()=>this.setLang('en'),
+      frStyle: lang==='fr'?on:off, enStyle: lang==='en'?on:off
+    };
+  }
+}
+</script>
+
+
+</body></html>

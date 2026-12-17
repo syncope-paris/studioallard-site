@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f4f2ee;color:#141210;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.62}
+  ::selection{background:#141210;color:#f4f2ee}
+  .card:hover img{transform:scale(1.05);filter:brightness(.85)!important}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="position: sticky; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; background: rgba(244,242,238,.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(20,18,16,.09)">
+    <a href="index.dc.html" aria-label="Studio Allard" style="display:flex;align-items:center"><img src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block"></a>
+    <nav style="display:flex;align-items:center;gap:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+      <a href="academie.dc.html">{{ t.navAcademie }}</a>
+      <a href="Tirages.dc.html">{{ t.navEdition }}</a>
+      <a href="contact.dc.html">{{ t.navContact }}</a>
+      <span style="display:flex;gap:8px;letter-spacing:.12em"><a onClick="{{ setFr }}" style="{{ frStyle }}">FR</a><span style="opacity:.4">/</span><a onClick="{{ setEn }}" style="{{ enStyle }}">EN</a></span>
+    </nav>
+  </header>
+
+  <section style="padding: 96px 44px 20px; max-width: 1200px; margin: 0 auto; width: 100%; height: 100%">
+    <p style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8a8378;margin:0 0 20px">{{ t.kicker }}</p>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(48px,4.56vw,77px);line-height:.96;margin:0">{{ t.pageTitle }}</h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.28vw,38px);line-height:1.34;margin:34px 0 0;font-weight:400;text-wrap:pretty">{{ t.intro }}</p>
+  </section>
+
+  <section style="padding: 64px 44px 96px; max-width:1560px;margin:0 auto;width:100%; display: block">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 8px; background: rgba(20,18,16,.1); width: 100%; align-items: stretch; margin-top: 0px; border-radius: 0px">
+      <a href="conference.dc.html" class="card" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: #141210; display: block">
+        <img src="https://images.squarespace-cdn.com/content/v1/54b7a017e4b04c160a23c773/1528538760964-N0H2OXRQMVNVGFFX29EJ/20180303_214516_jpn_paa_30-30.jpg?format=1200w" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.68);transition:transform .9s ease,filter .6s">
+        <div style="position:absolute;inset:0;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;color:#f4f2ee">
+          <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin:0 0 12px">01</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;margin:0 0 12px">{{ t.c1Title }}</h3>
+          <p style="font-size:clamp(14px,1.33vw,22px);line-height:1.65;margin:0 0 18px;opacity:.88;max-width:320px">{{ t.c1Body }}</p>
+          <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #f4f2ee;padding-bottom:3px;align-self:flex-start">{{ t.discover }}</span>
+        </div>
+      </a>
+      <a href="workshop.dc.html" class="card" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: #141210; display: block">
+        <img src="./capture-d-e-cran-2019-07-09-a-13-02-02-mrpx9uby-7fo2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.68); transition: transform .9s ease,filter .6s">
+        <div style="position: absolute; inset: 0; padding: 38px; display: flex; flex-direction: column; justify-content: flex-end; color: #f4f2ee">
+          <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin:0 0 12px">02</p>
+          <h3 style="font-family: 'Cormorant Garamond',serif; font-weight: 500; font-size: 38px; margin: 0 0 12px">{{ t.c2Title }}</h3>
+          <p style="font-size:clamp(14px,1.33vw,22px);line-height:1.65;margin:0 0 18px;opacity:.88;max-width:320px">{{ t.c2Body }}</p>
+          <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #f4f2ee;padding-bottom:3px;align-self:flex-start">{{ t.discover }}</span>
+        </div>
+      </a><a href="lecon.dc.html" class="card" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: #141210; display: block">
+        <img src="./page-1-2-mrpwpo0j-tnu5.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.68); transition: transform .9s ease,filter .6s">
+        <div style="position: absolute; inset: 0; padding: 38px; display: flex; flex-direction: column; justify-content: flex-end; color: #f4f2ee">
+          <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin:0 0 12px">03</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;margin:0 0 12px">{{ t.lessonTitle }}</h3>
+          <p style="font-size:clamp(14px,1.33vw,22px);line-height:1.65;margin:0 0 18px;opacity:.88;max-width:320px">{{ t.lessonBody }}</p>
+          <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #f4f2ee;padding-bottom:3px;align-self:flex-start">{{ t.discover }}</span>
+        </div>
+      </a>
+    </div>
+    
+  </section>
+
+  <section style="padding:0 44px 96px;max-width:1560px;margin:0 auto;width:100%">
+    <div style="border:1px solid #c9a15a;padding:12px;background:#f4f2ee;box-shadow:0 26px 60px rgba(20,18,16,.16)">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #141210; color: #f4f2ee; align-items: stretch; width:100%">
+        <div style="position: relative; overflow: hidden; min-height: 420px; background: #0d0b0a">
+          <img src="https://doqlaulqdumyhrcl.public.blob.vercel-storage.com/courses/displayPictures/img-Xs5dhOtMYmNJrjlse6XFnf0Hxkcers" alt="Mettre en lumière un portrait : le rendu cinéma" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="padding: 64px clamp(40px,5vw,80px); display: flex; flex-direction: column; justify-content: center">
+          <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9a15a;margin:0 0 18px">{{ t.onlineKicker }}</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,2.85vw,48px);line-height:1.08;margin:0 0 18px">{{ t.onlineTitle }}</h3>
+          <p style="font-size:clamp(15px,1.43vw,24px);line-height:1.8;margin:0 0 22px;text-wrap:pretty;color:rgba(244,242,238,.82)">{{ t.onlineBody }}</p>
+          <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,242,238,.6);margin:0 0 30px">{{ t.onlineMeta }}</p>
+          <a href="https://www.empara.fr/cours/portrait-rendu-cinema" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-block;padding:15px 34px;background:#c9a15a;color:#141210;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700">{{ t.onlineCta }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top: auto; color: #cfc9bf; padding: 70px 44px 40px; background-color: #751111">
+    <div style="max-width:1560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:flex-start">
+      <div>
+        <img src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1)">
+        <p style="font-size:clamp(13px,1.24vw,21px);line-height:1.7;margin:16px 0 0;max-width:300px;opacity:.72">{{ t.footerBlurb }}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:clamp(13px,1.24vw,21px)">
+        <a href="mailto:pierre-anthony@studioallard.com">pierre-anthony@studioallard.com</a>
+        <a href="tel:+33613840023">+33 6 13 84 00 23</a>
+        <span style="opacity:.6">Paris — Normandie</span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+        <span style="opacity:.5;margin-bottom:2px">{{ t.footerPages }}</span>
+        <a href="academie.dc.html">{{ t.navAcademie }}</a>
+        <a href="Tirages.dc.html">{{ t.navEdition }}</a>
+        <a href="contact.dc.html">{{ t.navContact }}</a>
+      </nav>
+      <nav style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+        <span style="opacity:.5;margin-bottom:2px">{{ t.footerFollow }}</span>
+        <a href="https://www.saatchiart.com/" target="_blank" rel="noopener">Saatchi Art ↗</a>
+        <a href="https://www.facebook.com/pierreanthonyallardphotographe/" target="_blank" rel="noopener">Facebook</a>
+        <a href="http://instagram.com/pierreanthonyallard" target="_blank" rel="noopener">Instagram</a>
+        <a href="http://vimeo.com/user64439293" target="_blank" rel="noopener">Vimeo</a>
+        <a href="https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div style="max-width: 1560px; margin: 54px auto 0; padding-top: 12px; border-top: 1px solid rgba(244,242,238,.12); font-size: 11px; letter-spacing: .1em; opacity: .55; padding-bottom: 0px; margin-top: 11px">© {{ year }} Studio Allard — Pierre-Anthony Allard · {{ t.footerSaatchi }}</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: 'fr' };
+  componentDidMount(){ try{ const l=localStorage.getItem('sa-lang'); if(l&&l!==this.state.lang) this.setState({lang:l}); }catch(e){} }
+  setLang(l){ try{ localStorage.setItem('sa-lang', l); }catch(e){} this.setState({lang:l}); }
+  renderVals(){
+    const fr = {
+      navAcademie:'Académie', navPhoto:'Photographie', navEditions:'Éditions', navTirages:'Tirages', navEdition:'Édition', navContact:'Contact', navGalerie:'Galerie', navFormats:'Formats', navApropos:'À propos', footerAcademie:'Académie Allard',
+      kicker:'Enseignement & transmission', pageTitle:'Académie Allard',
+      intro:'Autour de la lumière du cinéma : une conférence-spectacle, des workshops et des cours particuliers pour apprendre à voir et à faire la lumière.',
+      c1Title:'Conférence', c1Body:'Assistez à l\'histoire d’un photographe sensible et autodidacte.',
+      c2Title:'Workshop & Cours Particulier', c2Body:'Apprendre la lumière de studio, en groupe ou en tête-à-tête, en français ou en anglais.',
+      discover:'Découvrir',
+      onlineKicker:'La leçon en ligne', onlineTitle:'Mettre en lumière un portrait : le rendu cinéma',
+      onlineBody:'La masterclass complète de Pierre-Anthony Allard sur Empara : apprivoisez la lumière du studio pour réaliser des portraits en clair-obscur, avec ce rendu cinéma des années 30 — à suivre à votre rythme, où que vous soyez.',
+      onlineMeta:'6 h de vidéos · 1 678 élèves · 5/5', onlineCta:'Voir le cours en ligne',
+      lessonTitle:'La Leçon de photographie', lessonBody:'Une conférence-spectacle : portrait en live sur grand écran, entre cinéma et lumière.',
+      onRequest:'Découvrir',
+      footerBlurb:'Studio photo professionnel spécialisé dans le portrait, l’événementiel et le reportage, en France et à l’étranger.',
+      footerPages:'Pages', footerFollow:'Suivre', footerSaatchi:'Tirages en vente exclusivement sur Saatchi Art'
+    };
+    const en = {
+      navAcademie:'Academy', navPhoto:'Photography', navEditions:'Éditions', navTirages:'Prints', navEdition:'Editions', navContact:'Contact', navGalerie:'Gallery', navFormats:'Formats', navApropos:'About', footerAcademie:'Allard Academy',
+      kicker:'Teaching & transmission', pageTitle:'Allard Academy',
+      intro:'All about the light of cinema: a lecture-performance, workshops and private courses to learn how to see and shape light.',
+      c1Title:'Lecture', c1Body:'A lecture-performance: the story of a sensitive, self-taught photographer, between cinema and light.',
+      c2Title:'Workshop & Private Course', c2Body:'Learn studio light in a group or one-to-one, in French or English.',
+      discover:'Discover',
+      onlineKicker:'The online lesson', onlineTitle:'Lighting a portrait: the cinema look',
+      onlineBody:'Pierre-Anthony Allard’s full masterclass on Empara: tame studio light to craft chiaroscuro portraits with that 1930s cinematic rendering — at your own pace, wherever you are.',
+      onlineMeta:'6 hrs of video · 1,678 students · 5/5', onlineCta:'View the online course',
+      lessonTitle:'The Photography Lesson', lessonBody:'A lecture-performance: a live portrait on the big screen, between cinema and light.',
+      onRequest:'Discover',
+      footerBlurb:'Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.',
+      footerPages:'Pages', footerFollow:'Follow', footerSaatchi:'Prints for sale exclusively on Saatchi Art'
+    };
+    const lang = this.state.lang==='en'?'en':'fr';
+    const on='font-weight:700;opacity:1', off='font-weight:400;opacity:.55';
+    return { t: lang==='en'?en:fr, year:new Date().getFullYear(),
+      setFr:()=>this.setLang('fr'), setEn:()=>this.setLang('en'),
+      frStyle: lang==='fr'?on:off, enStyle: lang==='en'?on:off };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f4f2ee;color:#141210;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.62}
+  .feat:hover{opacity:1}
+  .feat:hover img{transform:scale(1.05);filter:brightness(.82)!important}
+  ::selection{background:#141210;color:#f4f2ee}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; color: #f4f2ee">
+    <a href="index.dc.html" aria-label="Studio Allard" style="display:flex;align-items:center"><img src="assets/logo.webp" alt="Studio Allard" style="height: 44px; width: 258px; display: block; filter: brightness(0) invert(1)"></a>
+    <nav style="display:flex;align-items:center;gap:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+      <a href="academie.dc.html">{{ t.navAcademie }}</a>
+      <a href="Tirages.dc.html">{{ t.navEdition }}</a>
+      <a href="contact.dc.html">{{ t.navContact }}</a>
+      <span style="display:flex;gap:8px;font-size:11px;letter-spacing:.12em">
+        <a onClick="{{ setFr }}" style="{{ frStyle }}">FR</a>
+        <span style="opacity:.4">/</span>
+        <a onClick="{{ setEn }}" style="{{ enStyle }}">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section style="position:relative;height:100vh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden">
+    <img src="./new-york-mrp6w59h-99eh.webp" alt="Portrait Studio Allard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.82)">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,.45) 0%,rgba(10,8,7,.08) 40%,rgba(10,8,7,.72) 100%)"></div>
+    <div style="position:relative;z-index:2;padding:0 44px 8vh;color:#f4f2ee;max-width:1100px">
+      <p style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;margin:0 0 22px;opacity:.85">{{ t.heroKicker }}</p>
+      
+      <p style="font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: clamp(20px,1.90vw,32px); margin: 26px 0 0; max-width: 640px; opacity: .92; text-wrap: pretty; width: 692px; height: 38px">{{ t.heroTagline }}</p>
+    </div>
+    <a href="#intro" style="position:absolute;z-index:2;right:44px;bottom:8vh;color:#f4f2ee;font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px">{{ t.scroll }}<span style="display:inline-block;width:40px;height:1px;background:#f4f2ee"></span></a>
+  </section>
+
+  <section id="intro" style="padding:clamp(120px,9vw,220px) clamp(44px,5vw,140px);max-width:1900px;width:92vw;margin:0 auto;scroll-margin-top:0">
+    <p style="font-size:clamp(11px,1vw,20px);letter-spacing:.28em;text-transform:uppercase;color:#8a8378;margin:0 0 clamp(28px,2vw,44px)">{{ t.introTitle }}</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.6vw,76px);line-height:1.28;margin:0;font-weight:400;text-wrap:pretty">{{ t.introBody }}</p>
+  </section>
+
+  <section style="padding:0 clamp(44px,5vw,140px) 120px;max-width:2400px;width:96vw;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28vw),1fr));gap:2px;background:rgba(20,18,16,.1)">
+      <a href="academie.dc.html" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#141210;display:block" class="feat">
+        <img src="https://images.squarespace-cdn.com/content/v1/54b7a017e4b04c160a23c773/1528538760964-N0H2OXRQMVNVGFFX29EJ/20180303_214516_jpn_paa_30-30.jpg?format=1000w" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:transform .9s ease,filter .6s">
+        <div style="position:absolute;inset:0;padding:clamp(34px,2.6vw,56px);display:flex;flex-direction:column;justify-content:flex-end;color:#f4f2ee">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,3.2vw,66px);margin:0 0 10px">{{ t.card2Title }}</h3>
+          <p style="font-size:clamp(15px,1.35vw,30px);line-height:1.6;margin:0;opacity:.85;max-width:34vw">{{ t.card2Body }}</p>
+        </div>
+      </a>
+      <a href="Tirages.dc.html" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#141210;display:block" class="feat">
+        <img src="assets/editions/elephant.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:transform .9s ease,filter .6s">
+        <div style="position:absolute;inset:0;padding:clamp(34px,2.6vw,56px);display:flex;flex-direction:column;justify-content:flex-end;color:#f4f2ee">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,3.2vw,66px);margin:0 0 10px">{{ t.card1Title }}</h3>
+          <p style="font-size:clamp(15px,1.35vw,30px);line-height:1.6;margin:0;opacity:.85;max-width:34vw">{{ t.card1Body }}</p>
+        </div>
+      </a>
+      <a href="contact.dc.html" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#141210;display:block" class="feat">
+        <img src="./prise-de-vue-sans-titre-9565-mrradr45-ya1v.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); transition: transform .9s ease,filter .6s">
+        <div style="position:absolute;inset:0;padding:clamp(34px,2.6vw,56px);display:flex;flex-direction:column;justify-content:flex-end;color:#f4f2ee">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,3.2vw,66px);margin:0 0 10px">{{ t.card3Title }}</h3>
+          <p style="font-size:clamp(15px,1.35vw,30px);line-height:1.6;margin:0;opacity:.85;max-width:34vw">{{ t.card3Body }}</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  
+
+  <section style="padding:0 0 0;margin:0;width:100%">
+    
+  </section><footer style="margin-top: auto; color: #cfc9bf; padding: 70px 44px 40px; background-color: #751111">
+    <div style="max-width:1560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:flex-start">
+      <div>
+        <img src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1)">
+        <p style="font-size:clamp(13px,1.24vw,21px);line-height:1.7;margin:16px 0 0;max-width:300px;opacity:.72">{{ t.footerBlurb }}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:clamp(13px,1.24vw,21px)">
+        <a href="mailto:pierre-anthony@studioallard.com">pierre-anthony@studioallard.com</a>
+        <a href="tel:+33613840023">+33 6 13 84 00 23</a>
+        <span style="opacity:.6">Paris — Normandie</span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+        <span style="opacity:.5;margin-bottom:2px">{{ t.footerPages }}</span>
+        <a href="academie.dc.html">{{ t.navAcademie }}</a>
+        <a href="Tirages.dc.html">{{ t.navEdition }}</a>
+        <a href="contact.dc.html">{{ t.navContact }}</a>
+      </nav>
+      <nav style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase">
+        <span style="opacity:.5;margin-bottom:2px">{{ t.footerFollow }}</span>
+        <a href="https://www.saatchiart.com/" target="_blank" rel="noopener">Saatchi Art ↗</a>
+        <a href="https://www.facebook.com/pierreanthonyallardphotographe/" target="_blank" rel="noopener">Facebook</a>
+        <a href="http://instagram.com/pierreanthonyallard" target="_blank" rel="noopener">Instagram</a>
+        <a href="http://vimeo.com/user64439293" target="_blank" rel="noopener">Vimeo</a>
+        <a href="https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div style="max-width: 1560px; margin: 54px auto 0; padding-top: 12px; border-top: 1px solid rgba(244,242,238,.12); font-size: 11px; letter-spacing: .1em; opacity: .55; padding-bottom: 0px; margin-top: 11px">© {{ year }} Studio Allard — Pierre-Anthony Allard · {{ t.footerSaatchi }}</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: 'fr' };
+  componentDidMount(){ try{ const l=localStorage.getItem('sa-lang'); if(l&&l!==this.state.lang) this.setState({lang:l}); }catch(e){} }
+  setLang(l){ try{ localStorage.setItem('sa-lang', l); }catch(e){} this.setState({lang:l}); }
+  renderVals(){
+    const fr = {
+      navAcademie:'Académie', navPhoto:'Photographie', navEditions:'Éditions', navEdition:'Édition', navContact:'Contact',
+      heroKicker:'Tirages édition limitée · workshop · Conférences',
+      heroTagline:'La lumière du cinéma, capturée par Pierre-Anthony Allard.',
+      scroll:'Découvrir', introTitle:'Le studio',
+      introBody:"Ancien directeur artistique et photographe du Studio Harcourt de 1984 à 2007, Pierre-Anthony Allard dirige aujourd'hui son propre studio, où les plus grands de ce monde comme les anonymes viennent chercher son savoir-faire mythique de la lumière.",
+      card1Title:'Édition', card1Body:'Tirages d’art signés et numérotés, à faire entrer dans votre collection.',
+      card2Title:'Académie', card2Body:'Conférence-spectacle, workshops et cours particuliers autour de la lumière.',
+      card3Title:'Contact', card3Body:'Réservez une séance, une intervention ou un événement.',
+      onlineKicker:'La leçon en ligne', onlineTitle:'Mettre en lumière un portrait : le rendu cinéma',
+      onlineBody:'La masterclass complète de Pierre-Anthony Allard sur Empara : apprivoisez la lumière du studio pour réaliser des portraits en clair-obscur, avec ce rendu cinéma des années 30 — à suivre à votre rythme, où que vous soyez.',
+      onlineMeta:'6 h de vidéos · 1 678 élèves · 5/5', onlineCta:'Voir le cours en ligne',
+      footerBlurb:'Studio photo professionnel spécialisé dans le portrait, l’événementiel et le reportage, en France et à l’étranger.',
+      footerPages:'Pages', footerFollow:'Suivre', footerSaatchi:'Tirages en vente exclusivement sur Saatchi Art'
+    };
+    const en = {
+      navAcademie:'Academy', navPhoto:'Photography', navEditions:'Éditions', navEdition:'Editions', navContact:'Contact',
+      heroKicker:'Portrait · Reportage · Cinematic light',
+      heroTagline:'The light of cinema, captured by Pierre-Anthony Allard.',
+      scroll:'Explore', introTitle:'The studio',
+      introBody:'Former art director and photographer at Studio Harcourt from 1984 to 2007, Pierre-Anthony Allard now runs his own studio, where the greatest figures of this world and anonymous faces alike come for his legendary mastery of light.',
+      card1Title:'Editions', card1Body:'Signed and numbered fine art prints, made to enter your collection.',
+      card2Title:'Academy', card2Body:'Lecture-performance, workshops and private courses on light.',
+      card3Title:'Contact', card3Body:'Book a session, a talk or an event.',
+      onlineKicker:'The online lesson', onlineTitle:'Lighting a portrait: the cinema look',
+      onlineBody:'Pierre-Anthony Allard’s full masterclass on Empara: tame studio light to craft chiaroscuro portraits with that 1930s cinematic rendering — at your own pace, wherever you are.',
+      onlineMeta:'6 hrs of video · 1,678 students · 5/5', onlineCta:'View the online course',
+      footerBlurb:'Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.',
+      footerPages:'Pages', footerFollow:'Follow', footerSaatchi:'Prints for sale exclusively on Saatchi Art'
+    };
+    const lang = this.state.lang === 'en' ? 'en' : 'fr';
+    const on = 'font-weight:700;opacity:1', off = 'font-weight:400;opacity:.55';
+    return {
+      t: lang==='en'?en:fr, year: new Date().getFullYear(),
+      setFr: ()=>this.setLang('fr'), setEn: ()=>this.setLang('en'),
+      frStyle: lang==='fr'?on:off, enStyle: lang==='en'?on:off
+    };
+  }
+}
+</script>
+</body>
+</html>

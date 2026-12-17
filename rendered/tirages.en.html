@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html><head><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script><style>x-dc{display:none!important}</style><script src="/__vendor/react.production.min.js"></script><script src="/__vendor/react-dom.production.min.js"></script>
+<style id="__dc-atomics">.fx{display:flex}.col{display:flex;flex-direction:column}.grid{display:grid}.ac{align-items:center}.jc{justify-content:center}.jb{justify-content:space-between}.f1{flex:1}.noshrink{flex-shrink:0}.wrap{flex-wrap:wrap}.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}.fw8{font-weight:800}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.fs15{font-size:15px}.fs16{font-size:16px}.fs20{font-size:20px}.fs22{font-size:22px}.upper{text-transform:uppercase}.tc{text-align:center}.nowrap{white-space:nowrap}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}.m0{margin:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.posrel{position:relative}.posabs{position:absolute}.round{border-radius:50%}.ohide{overflow:hidden}.bbox{box-sizing:border-box}.pointer{cursor:pointer}.w100{width:100%}.b0{border:none}</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com" data-dc-tpl="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-dc-tpl="2"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet" data-dc-tpl="3"><style data-dc-tpl="4">
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f4f2ee;color:#141210;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.62}
+  input::placeholder{color:rgba(244,242,238,.42)}
+  ::selection{background:#141210;color:#f4f2ee}
+  .print-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(20,18,16,.1)}
+  .tile{position:relative;overflow:hidden;background:#141210;display:block;aspect-ratio:4/5}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter .6s ease;filter:brightness(.96)}
+  .tile-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#f4f2ee;background:linear-gradient(180deg,rgba(10,8,7,0) 40%,rgba(10,8,7,.82) 100%);opacity:0;transition:opacity .5s ease}
+  .tile:hover{opacity:1}
+  .tile:hover img{transform:scale(1.05);filter:brightness(.62)}
+  .tile:hover .tile-ov{opacity:1}
+  .price-row{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid rgba(20,18,16,.12)}
+  .edmenu a{border-left:2px solid transparent;transition:background .3s,border-color .3s,opacity .3s}
+  .edmenu a:hover{border-left-color:#A42513;background:rgba(20,18,16,.05);opacity:1}
+  @media(max-width:1100px){.edmenu{display:none!important}}
+  @media(max-width:900px){.print-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.print-grid{grid-template-columns:1fr}.price-row{grid-template-columns:1fr auto;gap:6px 20px}.price-row .dim{grid-column:1/-1}}
+</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="tirages"><div data-dc-tpl="5" style="min-height: 100vh; display: flex; flex-direction: column;">
+  <header data-dc-tpl="6" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; color: rgb(244, 242, 238);">
+    <a data-dc-tpl="7" href="index.dc.html" aria-label="Studio Allard" style="display: flex; align-items: center;"><img data-dc-tpl="8" src="assets/logo.webp" alt="Studio Allard" style="height: 44px; width: 258px; display: block; filter: brightness(0) invert(1);"></a>
+    <nav data-dc-tpl="9" style="display: flex; align-items: center; gap: 34px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+      <a data-dc-tpl="10" href="academie.dc.html"><span class="sc-interp">Academy</span></a>
+      <a data-dc-tpl="11" href="#top"><span class="sc-interp">Editions</span></a>
+      <a data-dc-tpl="12" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      <span data-dc-tpl="13" style="display: flex; gap: 8px; letter-spacing: 0.12em;"><a data-dc-tpl="14" style="font-weight: 400; opacity: 0.55;">FR</a><span data-dc-tpl="15" style="opacity: 0.4;">/</span><a data-dc-tpl="16" style="font-weight: 700; opacity: 1;">EN</a></span>
+    </nav>
+  </header>
+
+
+
+  <section data-dc-tpl="17" id="top" style="position: relative; height: 100vh; min-height: 660px; display: flex; align-items: flex-end; overflow: hidden;">
+    <img data-dc-tpl="18" src="assets/editions/elephant.webp" alt="Elephant in the Tanzania savanna" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: brightness(0.78);">
+    <div data-dc-tpl="19" style="position: absolute; inset: 0px; background: linear-gradient(rgba(10, 8, 7, 0.4) 0%, rgba(10, 8, 7, 0.05) 42%, rgba(10, 8, 7, 0.78) 100%);"></div>
+    <div data-dc-tpl="20" style="position: relative; z-index: 2; padding: 0px 44px 9vh; color: rgb(244, 242, 238); max-width: 1200px;">
+      <p data-dc-tpl="21" style="font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; margin: 0px 0px 24px; opacity: 0.85;"><span class="sc-interp">Fine art prints · For sale on Saatchi Art</span></p>
+      <h1 data-dc-tpl="22" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(52px, 4.94vw, 83px); line-height: 0.92; margin: 0px;">Éditions Allard</h1>
+      <p data-dc-tpl="23" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-size: clamp(20px, 1.9vw, 32px); margin: 26px 0px 0px; max-width: 660px; opacity: 0.94; text-wrap: pretty;"><span class="sc-interp">Signed and numbered fine art photographic prints, made to enter your collection.</span></p>
+    </div>
+    <a data-dc-tpl="24" href="#galerie" style="position: absolute; z-index: 2; right: 44px; bottom: 9vh; color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; display: flex; align-items: center; gap: 10px;"><span class="sc-interp">View the prints</span><span data-dc-tpl="25" style="display: inline-block; width: 40px; height: 1px; background: rgb(244, 242, 238);"></span></a>
+  </section>
+
+  <section data-dc-tpl="26" id="galerie" style="padding: 110px 44px 24px; max-width: 1560px; margin: 0px auto; width: 100%; scroll-margin-top: 0px;">
+    <p data-dc-tpl="27" style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px 20px; display: flex; align-items: center; gap: 10px;"><span data-dc-tpl="28" style="width: 26px; height: 1px; background: rgb(164, 37, 19); display: inline-block;"></span><span class="sc-interp">The collection</span></p>
+    <div data-dc-tpl="29" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 44px;">
+      <h2 data-dc-tpl="30" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(32px, 3.04vw, 51px); line-height: 1; margin: 0px; max-width: 16ch;"><span class="sc-interp">Images made to inhabit a wall.</span></h2>
+      <p data-dc-tpl="31" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; color: rgb(90, 84, 75); margin: 0px; max-width: 40ch;"><span class="sc-interp">Portraits, travel scenes and landscapes. Hover an image to discover it, then acquire it on Saatchi Art.</span></p>
+    </div>
+    <div data-dc-tpl="32" class="print-grid">
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/dansleau.webp" alt="In the Water" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">In the Water</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Infinity pool, between sea and sky.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/concorde.webp" alt="Forces on the Concorde" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">Forces on the Concorde</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Place de la Concorde, Paris — gelatin silver.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/india.webp" alt="The Vendor" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">The Vendor</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Seaside cart, Pondicherry, India.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/piano.webp" alt="The Pianist" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">The Pianist</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Concert grand, a moment of silence.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/waterfall.webp" alt="The Fall" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">The Fall</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Long exposure, veils of water.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+        <a data-dc-tpl="34" href="https://www.saatchiart.com/" target="_blank" rel="noopener" class="tile">
+          <img data-dc-tpl="35" src="assets/editions/street.webp" alt="Crossing" loading="lazy">
+          <div data-dc-tpl="36" class="tile-ov">
+            <h3 data-dc-tpl="37" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 2.47vw, 42px); margin: 0px 0px 6px;"><span class="sc-interp">Crossing</span></h3>
+            <p data-dc-tpl="38" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.6; margin: 0px 0px 16px; opacity: 0.88; max-width: 34ch;"><span class="sc-interp">Street geometry at dusk.</span></p>
+            <span data-dc-tpl="39" style="display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; padding: 11px 22px; background: rgb(244, 242, 238); color: rgb(20, 18, 16); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;"><span class="sc-interp">Acquire on Saatchi Art</span> <span data-dc-tpl="40" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1;">↗</span></span>
+          </div>
+        </a>
+      
+    </div>
+    <p data-dc-tpl="41" style="font-size: 12px; letter-spacing: 0.04em; color: rgb(138, 131, 120); margin: 20px 0px 0px;"><span class="sc-interp">Every work is offered in all the formats in the price list below.</span></p>
+  </section>
+
+  <section data-dc-tpl="42" id="formats" style="padding: 104px 44px; background: rgb(20, 18, 16); color: rgb(244, 242, 238); width: 100%; margin-top: 96px;">
+    <div data-dc-tpl="43" style="max-width: 1120px; margin: 0px auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start;">
+      <div data-dc-tpl="44">
+        <p data-dc-tpl="45" style="font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: rgb(201, 161, 90); margin: 0px 0px 20px;"><span class="sc-interp">Formats &amp; pricing</span></p>
+        <h2 data-dc-tpl="46" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(30px, 2.85vw, 48px); line-height: 1.05; margin: 0px 0px 26px;"><span class="sc-interp">Clear pricing, by format.</span></h2>
+        <p data-dc-tpl="47" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.9; margin: 0px 0px 30px; color: rgba(244, 242, 238, 0.8); text-wrap: pretty;"><span class="sc-interp">Prices from, framing not included. The price varies with the rarity of the print and the subject. Final format and availability are confirmed on each work’s Saatchi Art page.</span></p>
+        <ul data-dc-tpl="48" style="list-style: none; padding: 0px; margin: 0px; display: flex; flex-direction: column; gap: 14px;">
+          <li data-dc-tpl="49" style="display: flex; gap: 14px; align-items: baseline; font-size: clamp(14px, 1.33vw, 22px); color: rgba(244, 242, 238, 0.9);"><span data-dc-tpl="50" style="color: rgb(201, 161, 90);">—</span><span class="sc-interp">Pigment print on archival fine art paper</span></li>
+          <li data-dc-tpl="51" style="display: flex; gap: 14px; align-items: baseline; font-size: clamp(14px, 1.33vw, 22px); color: rgba(244, 242, 238, 0.9);"><span data-dc-tpl="52" style="color: rgb(201, 161, 90);">—</span><span class="sc-interp">Limited edition — hand-signed and numbered</span></li>
+          <li data-dc-tpl="53" style="display: flex; gap: 14px; align-items: baseline; font-size: clamp(14px, 1.33vw, 22px); color: rgba(244, 242, 238, 0.9);"><span data-dc-tpl="54" style="color: rgb(201, 161, 90);">—</span><span class="sc-interp">Certificate of authenticity with every print</span></li>
+        </ul>
+      </div>
+      <div data-dc-tpl="55">
+        <div data-dc-tpl="56" style="display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(244, 242, 238, 0.28); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5);">
+          <span data-dc-tpl="57"><span class="sc-interp">Format</span></span><span data-dc-tpl="58"><span class="sc-interp">Use</span></span><span data-dc-tpl="59" style="text-align: right;"><span class="sc-interp">Price</span></span>
+        </div>
+        
+          <div data-dc-tpl="61" style="display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0px; border-bottom: 1px solid rgba(244, 242, 238, 0.14);">
+            <span data-dc-tpl="62" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 2.47vw, 42px); line-height: 1;"><span class="sc-interp">20 × 30 cm</span></span>
+            <span data-dc-tpl="63" style="font-size: clamp(13px, 1.24vw, 21px); color: rgba(244, 242, 238, 0.66); line-height: 1.5;"><span class="sc-interp">Desk &amp; shelf</span></span>
+            <span data-dc-tpl="64" style="text-align: right; white-space: nowrap;"><span data-dc-tpl="65" style="display: block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5); margin-bottom: 2px;"><span class="sc-interp">From</span></span><span data-dc-tpl="66" style="font-size: clamp(17px, 1.61vw, 27px); letter-spacing: 0.02em;"><span class="sc-interp">290 €</span></span></span>
+          </div>
+        
+          <div data-dc-tpl="61" style="display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0px; border-bottom: 1px solid rgba(244, 242, 238, 0.14);">
+            <span data-dc-tpl="62" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 2.47vw, 42px); line-height: 1;"><span class="sc-interp">30 × 45 cm</span></span>
+            <span data-dc-tpl="63" style="font-size: clamp(13px, 1.24vw, 21px); color: rgba(244, 242, 238, 0.66); line-height: 1.5;"><span class="sc-interp">Intimate wall</span></span>
+            <span data-dc-tpl="64" style="text-align: right; white-space: nowrap;"><span data-dc-tpl="65" style="display: block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5); margin-bottom: 2px;"><span class="sc-interp">From</span></span><span data-dc-tpl="66" style="font-size: clamp(17px, 1.61vw, 27px); letter-spacing: 0.02em;"><span class="sc-interp">390 €</span></span></span>
+          </div>
+        
+          <div data-dc-tpl="61" style="display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0px; border-bottom: 1px solid rgba(244, 242, 238, 0.14);">
+            <span data-dc-tpl="62" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 2.47vw, 42px); line-height: 1;"><span class="sc-interp">40 × 60 cm</span></span>
+            <span data-dc-tpl="63" style="font-size: clamp(13px, 1.24vw, 21px); color: rgba(244, 242, 238, 0.66); line-height: 1.5;"><span class="sc-interp">Living room</span></span>
+            <span data-dc-tpl="64" style="text-align: right; white-space: nowrap;"><span data-dc-tpl="65" style="display: block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5); margin-bottom: 2px;"><span class="sc-interp">From</span></span><span data-dc-tpl="66" style="font-size: clamp(17px, 1.61vw, 27px); letter-spacing: 0.02em;"><span class="sc-interp">690 €</span></span></span>
+          </div>
+        
+          <div data-dc-tpl="61" style="display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0px; border-bottom: 1px solid rgba(244, 242, 238, 0.14);">
+            <span data-dc-tpl="62" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 2.47vw, 42px); line-height: 1;"><span class="sc-interp">50 × 75 cm</span></span>
+            <span data-dc-tpl="63" style="font-size: clamp(13px, 1.24vw, 21px); color: rgba(244, 242, 238, 0.66); line-height: 1.5;"><span class="sc-interp">Statement piece</span></span>
+            <span data-dc-tpl="64" style="text-align: right; white-space: nowrap;"><span data-dc-tpl="65" style="display: block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5); margin-bottom: 2px;"><span class="sc-interp">From</span></span><span data-dc-tpl="66" style="font-size: clamp(17px, 1.61vw, 27px); letter-spacing: 0.02em;"><span class="sc-interp">990 €</span></span></span>
+          </div>
+        
+          <div data-dc-tpl="61" style="display: grid; grid-template-columns: 1.4fr 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0px; border-bottom: 1px solid rgba(244, 242, 238, 0.14);">
+            <span data-dc-tpl="62" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-size: clamp(26px, 2.47vw, 42px); line-height: 1;"><span class="sc-interp">70 × 100 cm</span></span>
+            <span data-dc-tpl="63" style="font-size: clamp(13px, 1.24vw, 21px); color: rgba(244, 242, 238, 0.66); line-height: 1.5;"><span class="sc-interp">Gallery scale</span></span>
+            <span data-dc-tpl="64" style="text-align: right; white-space: nowrap;"><span data-dc-tpl="65" style="display: block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 242, 238, 0.5); margin-bottom: 2px;"><span class="sc-interp">From</span></span><span data-dc-tpl="66" style="font-size: clamp(17px, 1.61vw, 27px); letter-spacing: 0.02em;"><span class="sc-interp">1190 €</span></span></span>
+          </div>
+        
+        <a data-dc-tpl="67" href="https://www.saatchiart.com/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; padding: 17px 40px; background: rgb(164, 37, 19); color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;"><span class="sc-interp">Buy on Saatchi Art</span> <span data-dc-tpl="68" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1;">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="69" id="apropos" style="padding: 120px 44px; max-width: 1120px; margin: 0px auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; scroll-margin-top: 80px;">
+    <img data-dc-tpl="70" src="assets/editions/signature.webp" alt="Artist signature on a print" style="width: 100%; display: block; background: rgb(231, 228, 222);">
+    <div data-dc-tpl="71">
+      <p data-dc-tpl="72" style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px 22px;"><span class="sc-interp">The approach</span></p>
+      <h2 data-dc-tpl="73" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(28px, 2.66vw, 45px); line-height: 1.08; margin: 0px 0px 26px;"><span class="sc-interp">Light, patiently tamed.</span></h2>
+      <p data-dc-tpl="74" style="font-size: clamp(16px, 1.52vw, 26px); line-height: 1.9; color: rgb(44, 40, 34); margin: 0px 0px 20px; text-wrap: pretty;"><span class="sc-interp">Pierre-Anthony Allard photographs light before subjects. From the savanna to concert halls, each image is born of a wait: the moment the real tips into silence.</span></p>
+      <p data-dc-tpl="75" style="font-size: clamp(16px, 1.52vw, 26px); line-height: 1.9; color: rgb(90, 84, 75); margin: 0px; text-wrap: pretty;"><span class="sc-interp">His prints extend that gesture. Printed on fine art paper, checked and signed one by one, they are conceived as unique pieces, made to last.</span></p>
+    </div>
+  </section>
+
+  <section data-dc-tpl="76" style="padding: 0px 44px 120px; text-align: center; width: 100%;">
+    <div data-dc-tpl="77" style="max-width: 760px; margin: 0px auto;">
+      <h2 data-dc-tpl="78" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(30px, 2.85vw, 48px); line-height: 1.06; margin: 0px 0px 30px;"><span class="sc-interp">Bring an image into your collection.</span></h2>
+      <div data-dc-tpl="79" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+        <a data-dc-tpl="80" href="https://www.saatchiart.com/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; padding: 17px 44px; background: rgb(20, 18, 16); color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;"><span class="sc-interp">Buy on Saatchi Art</span> <span data-dc-tpl="81" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1;">↗</span></a>
+        <a data-dc-tpl="82" href="mailto:pierre-anthony@studioallard.com?subject=Acquisition%20d%27un%20tirage" style="display: inline-block; padding: 17px 44px; border: 1px solid rgb(20, 18, 16); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;"><span class="sc-interp">Write to us</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="83" style="background: rgb(20, 18, 16); color: rgb(244, 242, 238); padding: 96px 44px; width: 100%;">
+    <div data-dc-tpl="84" style="max-width: 720px; margin: 0px auto; text-align: center;">
+      <p data-dc-tpl="85" style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(201, 161, 90); margin: 0px 0px 22px;"><span class="sc-interp">The collection is growing</span></p>
+      <h2 data-dc-tpl="86" style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 500; font-size: clamp(28px, 2.66vw, 45px); line-height: 1.08; margin: 0px 0px 20px;"><span class="sc-interp">Follow the next collections.</span></h2>
+      <p data-dc-tpl="87" style="font-size: clamp(15px, 1.43vw, 24px); line-height: 1.8; color: rgba(244, 242, 238, 0.72); margin: 0px auto 36px; max-width: 52ch; text-wrap: pretty;"><span class="sc-interp">Be the first to see new prints and limited editions, delivered straight to your inbox.</span></p>
+      
+        <form data-dc-tpl="89" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 520px; margin: 0px auto;">
+          <input data-dc-tpl="90" type="email" placeholder="Your email address" value="" style="flex: 1 1 0%; min-width: 240px; padding: 16px 20px; background: transparent; border: 1px solid rgba(244, 242, 238, 0.3); color: rgb(244, 242, 238); font-size: clamp(14px, 1.33vw, 22px); font-family: inherit;">
+          <button data-dc-tpl="91" type="submit" style="padding: 16px 34px; background: rgb(164, 37, 19); color: rgb(244, 242, 238); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; font-family: inherit;"><span class="sc-interp">Subscribe</span></button>
+        </form>
+        <p data-dc-tpl="92" style="font-size: 11px; letter-spacing: 0.04em; color: rgba(244, 242, 238, 0.45); margin: 18px 0px 0px;"><span class="sc-interp">No spam — a few sends a year, in step with new work.</span></p>
+      
+      
+    </div>
+  </section>
+
+  <footer data-dc-tpl="95" style="margin-top: auto; color: rgb(207, 201, 191); padding: 70px 44px 40px; background-color: rgb(117, 17, 17);">
+    <div data-dc-tpl="96" style="max-width: 1560px; margin: 0px auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start;">
+      <div data-dc-tpl="97">
+        <img data-dc-tpl="98" src="assets/logo.webp" alt="Studio Allard" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1);">
+        <p data-dc-tpl="99" style="font-size: clamp(13px, 1.24vw, 21px); line-height: 1.7; margin: 16px 0px 0px; max-width: 300px; opacity: 0.72;"><span class="sc-interp">Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.</span></p>
+      </div>
+      <div data-dc-tpl="100" style="display: flex; flex-direction: column; gap: 8px; font-size: clamp(13px, 1.24vw, 21px);">
+        <a data-dc-tpl="101" href="mailto:pierre-anthony@studioallard.com">pierre-anthony@studioallard.com</a>
+        <a data-dc-tpl="102" href="tel:+33613840023">+33 6 13 84 00 23</a>
+        <span data-dc-tpl="103" style="opacity: 0.6;">Paris — Normandie</span>
+      </div>
+      <nav data-dc-tpl="104" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="105" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Pages</span></span>
+        <a data-dc-tpl="106" href="academie.dc.html"><span class="sc-interp">Allard Academy</span></a>
+        <a data-dc-tpl="107" href="Tirages.dc.html"><span class="sc-interp">Editions</span></a>
+        <a data-dc-tpl="108" href="contact.dc.html"><span class="sc-interp">Contact</span></a>
+      </nav>
+      <nav data-dc-tpl="109" style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+        <span data-dc-tpl="110" style="opacity: 0.5; margin-bottom: 2px;"><span class="sc-interp">Follow</span></span>
+        <a data-dc-tpl="111" href="https://www.facebook.com/pierreanthonyallardphotographe/" target="_blank" rel="noopener">Facebook</a>
+        <a data-dc-tpl="112" href="http://instagram.com/pierreanthonyallard" target="_blank" rel="noopener">Instagram</a>
+        <a data-dc-tpl="113" href="http://vimeo.com/user64439293" target="_blank" rel="noopener">Vimeo</a>
+        <a data-dc-tpl="114" href="https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div data-dc-tpl="115" style="max-width: 1560px; margin: 11px auto 0px; padding-top: 12px; border-top: 1px solid rgba(244, 242, 238, 0.12); font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; padding-bottom: 0px;">© <span class="sc-interp">2026</span> Studio Allard — Pierre-Anthony Allard</div>
+  </footer></div></div></div>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { lang: 'fr', email: '', subscribed: false };
+  onEmail(e){ this.setState({email:e.target.value}); }
+  onSubmit(e){ e.preventDefault(); this.setState({subscribed:true}); }
+  componentDidMount(){ try{ const l=localStorage.getItem('sa-lang'); if(l&&l!==this.state.lang) this.setState({lang:l}); }catch(e){} }
+  setLang(l){ try{ localStorage.setItem('sa-lang', l); }catch(e){} this.setState({lang:l}); }
+  renderVals(){
+    const S = 'https://www.saatchiart.com/';
+    const en = this.state.lang === 'en';
+    const prints = [
+      { img:'assets/editions/dansleau.webp', title:en?'In the Water':'Dans l\u2019eau', href:S,
+        desc:en?'Infinity pool, between sea and sky.':'Piscine \u00e0 d\u00e9bordement, entre mer et ciel.' },
+      { img:'assets/editions/concorde.webp', title:en?'Forces on the Concorde':'Les forces de la Concorde', href:S,
+        desc:en?'Place de la Concorde, Paris \u2014 gelatin silver.':'Place de la Concorde, Paris \u2014 tirage argentique.' },
+      { img:'assets/editions/india.webp', title:en?'The Vendor':'Le marchand', href:S,
+        desc:en?'Seaside cart, Pondicherry, India.':'Charrette du bord de mer, Pondich\u00e9ry, Inde.' },
+      { img:'assets/editions/piano.webp', title:en?'The Pianist':'Le pianiste', href:S,
+        desc:en?'Concert grand, a moment of silence.':'Grand queue de concert, un instant de silence.' },
+      { img:'assets/editions/waterfall.webp', title:en?'The Fall':'La chute', href:S,
+        desc:en?'Long exposure, veils of water.':'Pose longue, voiles d\u2019eau.' },
+      { img:'assets/editions/street.webp', title:en?'Crossing':'Trav\u00e9e', href:S,
+        desc:en?'Street geometry at dusk.':'G\u00e9om\u00e9trie de rue, \u00e0 la tomb\u00e9e du jour.' }
+    ];
+    const fmtUsage = en
+      ? ['Desk & shelf','Intimate wall','Living room','Statement piece','Gallery scale']
+      : ['Bureau & \u00e9tag\u00e8re','Mur intime','Salon','Pi\u00e8ce ma\u00eetresse','\u00c9chelle galerie'];
+    const dims = ['20 \u00d7 30 cm','30 \u00d7 45 cm','40 \u00d7 60 cm','50 \u00d7 75 cm','70 \u00d7 100 cm'];
+    const prices = ['290 €','390 €','690 \u20ac','990 \u20ac','1190 \u20ac'];
+    const formats = dims.map((d,i)=>({ dim:d, usage:fmtUsage[i], price:prices[i] }));
+    const fr = {
+      navGalerie:'Galerie', navFormats:'Formats', navApropos:'\u00c0 propos', navContact:'Contact', navEdition:'\u00c9dition', navAcad:'Acad\u00e9mie', editionMenu:'\u00c9dition', navAcademie:'Acad\u00e9mie Allard',
+      heroKicker:'Tirages d\u2019art \u00b7 En vente sur Saatchi Art',
+      heroTagline:'Le tirage photographique d\u2019art, sign\u00e9 et num\u00e9rot\u00e9, \u00e0 faire entrer dans votre collection.',
+      scroll:'Voir les tirages',
+      heroAlt:'\u00c9l\u00e9phant dans la savane de Tanzanie',
+      galKicker:'La collection',
+      galTitle:'Des images faites pour habiter un mur.',
+      galBody:'Portraits, sc\u00e8nes de voyage et paysages. Survolez une image pour la d\u00e9couvrir, puis acqu\u00e9rez-la sur Saatchi Art.',
+      acquire:'Acqu\u00e9rir sur Saatchi Art',
+      galNote:'Chaque \u0153uvre est propos\u00e9e dans tous les formats du bar\u00e8me ci-dessous.',
+      priceKicker:'Formats & tarifs',
+      priceTitle:'Un tarif clair, par format.',
+      priceFrom:'À partir de',
+      priceBody:'Prix à partir de, encadrement non compris. Le tarif varie selon la rareté du tirage et le sujet. Le format d\u00e9finitif et la disponibilit\u00e9 sont confirm\u00e9s sur la fiche Saatchi Art de chaque \u0153uvre.',
+      priceP1:'Tirage pigmentaire sur papier fine art de conservation',
+      priceP2:'\u00c9dition limit\u00e9e \u2014 sign\u00e9e et num\u00e9rot\u00e9e \u00e0 la main',
+      priceP3:'Certificat d\u2019authenticit\u00e9 remis avec chaque tirage',
+      colFormat:'Format', colUsage:'Usage', colPrice:'Prix',
+      ctaShop:'Acheter sur Saatchi Art',
+      aboutKicker:'La d\u00e9marche',
+      aboutTitle:'La lumi\u00e8re, patiemment apprivois\u00e9e.',
+      aboutBody1:'Pierre-Anthony Allard photographie la lumi\u00e8re avant les sujets. De la savane aux salles de concert, chaque image na\u00eet d\u2019une attente : celle du moment o\u00f9 le r\u00e9el bascule dans le silence.',
+      aboutBody2:'Ses tirages prolongent ce geste. Tir\u00e9s sur papier fine art, contr\u00f4l\u00e9s puis sign\u00e9s un \u00e0 un, ils sont pens\u00e9s comme des pi\u00e8ces uniques, destin\u00e9es \u00e0 durer.',
+      aboutAlt:'Signature de l\u2019artiste sur un tirage',
+      closeTitle:'Faites entrer une image dans votre collection.',
+      ctaContact:'Nous \u00e9crire',
+      footerBlurb:'Studio photo professionnel sp\u00e9cialis\u00e9 dans le portrait, l\u2019\u00e9v\u00e9nementiel et le reportage, en France et \u00e0 l\u2019\u00e9tranger.',
+      footerSaatchi:'Tirages en vente exclusivement sur Saatchi Art',
+      footerPages:'Pages', footerFollow:'Suivre',
+      nlKicker:'La collection s\u2019agrandit',
+      nlTitle:'Suivez les prochaines collections.',
+      nlBody:'Recevez en avant-premi\u00e8re les nouveaux tirages et \u00e9ditions limit\u00e9es, directement dans votre bo\u00eete mail.',
+      nlPlaceholder:'Votre adresse e-mail',
+      nlCta:'S\u2019inscrire',
+      nlNote:'Pas de spam \u2014 quelques envois par an, au rythme des nouvelles \u0153uvres.',
+      nlThanks:'Merci \u2014 vous \u00eates inscrit\u00b7e. \u00c0 tr\u00e8s vite.'
+    };
+    const enT = {
+      navGalerie:'Gallery', navFormats:'Formats', navApropos:'About', navContact:'Contact', navEdition:'Editions', navAcad:'Academy', editionMenu:'Editions', navAcademie:'Allard Academy',
+      heroKicker:'Fine art prints \u00b7 For sale on Saatchi Art',
+      heroTagline:'Signed and numbered fine art photographic prints, made to enter your collection.',
+      scroll:'View the prints',
+      heroAlt:'Elephant in the Tanzania savanna',
+      galKicker:'The collection',
+      galTitle:'Images made to inhabit a wall.',
+      galBody:'Portraits, travel scenes and landscapes. Hover an image to discover it, then acquire it on Saatchi Art.',
+      acquire:'Acquire on Saatchi Art',
+      galNote:'Every work is offered in all the formats in the price list below.',
+      priceKicker:'Formats & pricing',
+      priceTitle:'Clear pricing, by format.',
+      priceFrom:'From',
+      priceBody:'Prices from, framing not included. The price varies with the rarity of the print and the subject. Final format and availability are confirmed on each work\u2019s Saatchi Art page.',
+      priceP1:'Pigment print on archival fine art paper',
+      priceP2:'Limited edition \u2014 hand-signed and numbered',
+      priceP3:'Certificate of authenticity with every print',
+      colFormat:'Format', colUsage:'Use', colPrice:'Price',
+      ctaShop:'Buy on Saatchi Art',
+      aboutKicker:'The approach',
+      aboutTitle:'Light, patiently tamed.',
+      aboutBody1:'Pierre-Anthony Allard photographs light before subjects. From the savanna to concert halls, each image is born of a wait: the moment the real tips into silence.',
+      aboutBody2:'His prints extend that gesture. Printed on fine art paper, checked and signed one by one, they are conceived as unique pieces, made to last.',
+      aboutAlt:'Artist signature on a print',
+      closeTitle:'Bring an image into your collection.',
+      ctaContact:'Write to us',
+      footerBlurb:'Professional photo studio specialising in portrait, event and reportage photography, in France and abroad.',
+      footerSaatchi:'Prints for sale exclusively on Saatchi Art',
+      footerPages:'Pages', footerFollow:'Follow',
+      nlKicker:'The collection is growing',
+      nlTitle:'Follow the next collections.',
+      nlBody:'Be the first to see new prints and limited editions, delivered straight to your inbox.',
+      nlPlaceholder:'Your email address',
+      nlCta:'Subscribe',
+      nlNote:'No spam \u2014 a few sends a year, in step with new work.',
+      nlThanks:'Thank you \u2014 you\u2019re subscribed. See you soon.'
+    };
+    const on='font-weight:700;opacity:1', off='font-weight:400;opacity:.55';
+    return { t: en?enT:fr, prints, formats, saatchi:S, year:new Date().getFullYear(),
+      setFr:()=>this.setLang('fr'), setEn:()=>this.setLang('en'),
+      frStyle: en?off:on, enStyle: en?on:off,
+      email:this.state.email, subscribed:this.state.subscribed, notSubscribed:!this.state.subscribed,
+      onEmail:(e)=>this.onEmail(e), onSubmit:(e)=>this.onSubmit(e) };
+  }
+}
+</script>
+
+
+</body></html>
