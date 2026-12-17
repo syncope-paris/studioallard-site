@@ -141,6 +141,20 @@ def build(name, lang):
                 ov = soup.new_tag('span', attrs={'class': 'soon-badge'})
                 ov.string = 'Bientôt disponible' if lang == 'fr' else 'Coming soon'
                 a.append(ov)
+    # Home hero: tagline first, then kicker, CTA on its own line on mobile
+    if name == 'index':
+        hero = soup.find('section')
+        if hero:
+            hero['class'] = (hero.get('class') or []) + ['hero']
+            for d in hero.find_all('div', recursive=False):
+                ps = d.find_all('p', recursive=False)
+                if len(ps) == 2:
+                    d['class'] = ['hero-text']; ps[0]['class'] = ['hero-kicker']; ps[1]['class'] = ['hero-tag']
+                    t = ps[1].decode_contents()
+                    if 'Pierre-Anthony Allard' in t:
+                        ps[1].clear(); ps[1].append(BeautifulSoup(t.replace('Pierre-Anthony Allard', '<span style="white-space:nowrap">Pierre-Anthony Allard</span>'), 'html.parser'))
+            cta = hero.find('a', recursive=False)
+            if cta: cta['class'] = ['hero-cta']
     # iOS Safari resolves height:100% on sections inside the min-height flex wrapper; drop it
     for sec in soup.find_all('section', style=re.compile(r'(^|;)\s*height: 100%')):
         sec['style'] = re.sub(r'(^|;)\s*height: 100%;?', r'\1', sec['style'])

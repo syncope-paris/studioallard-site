@@ -43,6 +43,17 @@
 }
 
 .vid{aspect-ratio:auto!important;height:0!important;padding-top:56.25%!important}
+
+.hero-text{display:flex;flex-direction:column}
+.hero-tag{order:-1;margin:0 0 20px!important;width:auto!important;height:auto!important;max-width:760px!important;font-size:clamp(28px,2.7vw,46px)!important;line-height:1.2;opacity:1!important}
+.hero-kicker{margin:0!important}
+@media (max-width:760px){
+  .hero{height:74vh!important;height:74svh!important;min-height:500px!important}
+  .hero-text{padding:0 22px 92px!important}
+  .hero-tag{font-size:31px!important;margin-bottom:16px!important}
+  .hero-kicker{font-size:10.5px!important;letter-spacing:.22em!important;line-height:1.9}
+  .hero-cta{left:22px!important;right:auto!important;bottom:38px!important}
+}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Studio Allard", "url": "https://studioallard.com/", "image": "https://studioallard.com/new-york-mrp6w59h-99eh.webp", "logo": "https://studioallard.com/assets/logo.webp", "description": "Studio Allard, le studio de Pierre-Anthony Allard, photographe du Studio Harcourt de 1984 à 2007 : workshops, cours particuliers et conférence-spectacle autour de la lumière du portrait.", "email": "pierre-anthony@studioallard.com", "telephone": "+33613840023", "areaServed": ["Paris", "Normandie", "France"], "founder": {"@type": "Person", "name": "Pierre-Anthony Allard", "jobTitle": "Photographe"}, "sameAs": ["https://www.facebook.com/pierreanthonyallardphotographe/", "https://instagram.com/pierreanthonyallard", "https://vimeo.com/user64439293", "https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459", "https://medium.com/@pierreanthonyallard"]}</script></head>
 <body><h1 class="sr-only">Studio Allard — Pierre-Anthony Allard, photographe</h1>
 <div id="dc-root"><div class="sc-host" data-sc-name="index"><div style="min-height: 100vh; display: flex; flex-direction: column;">
@@ -59,14 +70,14 @@
 </span>
 </nav>
 </header>
-<section style="position: relative; height: 100vh; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden;">
+<section class="hero" style="position: relative; height: 100vh; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden;">
 <img alt="Portrait Studio Allard" src="/new-york-mrp6w59h-99eh.webp" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.82);"/>
 <div style="position: absolute; inset: 0px; background: linear-gradient(rgba(10, 8, 7, 0.45) 0%, rgba(10, 8, 7, 0.08) 40%, rgba(10, 8, 7, 0.72) 100%);"></div>
-<div style="position: relative; z-index: 2; padding: 0px 44px 8vh; color: rgb(244, 242, 238); max-width: 1100px;">
-<p style="font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; margin: 0px 0px 22px; opacity: 0.85;">Tirages édition limitée · workshop · Conférences</p>
-<p style='font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(20px, 1.9vw, 32px); margin: 26px 0px 0px; max-width: 640px; opacity: 0.92; text-wrap: pretty; width: 692px; height: 38px;'>La lumière du cinéma, capturée par Pierre-Anthony Allard.</p>
+<div class="hero-text" style="position: relative; z-index: 2; padding: 0px 44px 8vh; color: rgb(244, 242, 238); max-width: 1100px;">
+<p class="hero-kicker" style="font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; margin: 0px 0px 22px; opacity: 0.85;">Tirages édition limitée · workshop · Conférences</p>
+<p class="hero-tag" style='font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(20px, 1.9vw, 32px); margin: 26px 0px 0px; max-width: 640px; opacity: 0.92; text-wrap: pretty; width: 692px; height: 38px;'>La lumière du cinéma, capturée par <span style="white-space:nowrap">Pierre-Anthony Allard</span>.</p>
 </div>
-<a href="#intro" style="position: absolute; z-index: 2; right: 44px; bottom: 8vh; color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; display: flex; align-items: center; gap: 10px;">Découvrir<span style="display: inline-block; width: 40px; height: 1px; background: rgb(244, 242, 238);"></span></a>
+<a class="hero-cta" href="#intro" style="position: absolute; z-index: 2; right: 44px; bottom: 8vh; color: rgb(244, 242, 238); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; display: flex; align-items: center; gap: 10px;">Découvrir<span style="display: inline-block; width: 40px; height: 1px; background: rgb(244, 242, 238);"></span></a>
 </section>
 <section id="intro" style="padding: clamp(120px, 9vw, 220px) clamp(44px, 5vw, 140px); max-width: 1900px; width: 92vw; margin: 0px auto; scroll-margin-top: 0px;">
 <p style="font-size: clamp(11px, 1vw, 20px); letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px clamp(28px, 2vw, 44px);">Le studio</p>
