@@ -141,6 +141,22 @@ def build(name, lang):
                 ov = soup.new_tag('span', attrs={'class': 'soon-badge'})
                 ov.string = 'Bientôt disponible' if lang == 'fr' else 'Coming soon'
                 a.append(ov)
+    # iOS Safari resolves height:100% on sections inside the min-height flex wrapper; drop it
+    for sec in soup.find_all('section', style=re.compile(r'(^|;)\s*height: 100%')):
+        sec['style'] = re.sub(r'(^|;)\s*height: 100%;?', r'\1', sec['style'])
+    # iOS Safari: aspect-ratio boxes whose children are all absolutely positioned collapse
+    # inside grids. Replace the ratio with a padding spacer that every browser honours.
+    for el in soup.find_all(style=re.compile(r'aspect-ratio')):
+        m = re.search(r'aspect-ratio:\s*([0-9.]+)\s*/\s*([0-9.]+)\s*;?', el['style'])
+        if not m or el.name == 'img':
+            continue
+        kids = [c for c in el.find_all(recursive=False)]
+        if not kids or not all('position: absolute' in c.get('style', '') or 'position:absolute' in c.get('style', '') or 'soon-badge' in (c.get('class') or []) for c in kids):
+            continue
+        w, h = float(m.group(1)), float(m.group(2))
+        el['style'] = el['style'].replace(m.group(0), '')
+        sp = soup.new_tag('span', attrs={'class': 'ar', 'aria-hidden': 'true', 'style': 'display:block;padding-top:%.3f%%' % (h / w * 100)})
+        el.insert(0, sp)
     # FR / EN switch: anchors with exact text FR / EN and no href
     other = 'en' if lang == 'fr' else 'fr'
     for a in soup.find_all('a'):

@@ -20,8 +20,9 @@
   [style*="padding"][style*="44px"],[style*="padding"][style*="clamp(28px"],[style*="padding"][style*="clamp(44px"]{padding-left:20px!important;padding-right:20px!important}
   [style*="padding: 34px"],[style*="padding: 38px"],[style*="padding: 44px 40px"]{padding:24px 20px!important}
   [style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:28px!important}
-  .feat{aspect-ratio:4/5!important}
+  .feat>.ar{padding-top:125%!important}
   .feat p{max-width:100%!important}
+  [style*="min-height: 420px"]{min-height:260px!important}
   p,h1,h2,h3,blockquote{max-width:100%!important;width:auto!important;height:auto!important;overflow-wrap:break-word}
   img,iframe,video{max-width:100%}
   h1{font-size:clamp(34px,10vw,48px)!important;line-height:1.08!important}
@@ -39,6 +40,8 @@
 @media (max-width:760px){
   [style*="display: inline-flex"][style*="padding: 5px"]{flex-wrap:wrap!important;max-width:100%!important;display:flex!important}
 }
+
+.vid{aspect-ratio:auto!important;height:0!important;padding-top:56.25%!important}
 </style></head>
 <body>
 <div id="dc-root"><div class="sc-host" data-sc-name="academie"><div style="min-height: 100vh; display: flex; flex-direction: column;">
@@ -51,14 +54,14 @@
 <span style="display: flex; gap: 8px; letter-spacing: 0.12em;"><a aria-current="true" href="/academie-allard" hreflang="fr" lang="fr" style="font-weight: 700; opacity: 1;">FR</a><span style="opacity: 0.4;">/</span><a href="/en/academie-allard" hreflang="en" lang="en" style="font-weight: 400; opacity: 0.55;">EN</a></span>
 </nav>
 </header>
-<section style="padding: 96px 44px 20px; max-width: 1200px; margin: 0px auto; width: 100%; height: 100%;">
+<section style="padding: 96px 44px 20px; max-width: 1200px; margin: 0px auto; width: 100%;">
 <p style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(138, 131, 120); margin: 0px 0px 20px;">Enseignement &amp; transmission</p>
 <h1 style='font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(48px, 4.56vw, 77px); line-height: 0.96; margin: 0px;'>Académie Allard</h1>
 <p style='font-family: "Cormorant Garamond", serif; font-size: clamp(24px, 2.28vw, 38px); line-height: 1.34; margin: 34px 0px 0px; font-weight: 400; text-wrap: pretty;'>Autour de la lumière du cinéma : une conférence-spectacle, des workshops et des cours particuliers pour apprendre à voir et à faire la lumière.</p>
 </section>
 <section style="padding: 64px 44px 96px; max-width: 1560px; margin: 0px auto; width: 100%; display: block;">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; background: rgba(20, 18, 16, 0.1); width: 100%; align-items: stretch; margin-top: 0px; border-radius: 0px;">
-<a class="card" href="/conference" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+<a class="card" href="/conference" style="position: relative;  overflow: hidden; background: rgb(20, 18, 16); display: block;"><span aria-hidden="true" class="ar" style="display:block;padding-top:125.000%"></span>
 <img alt="" src="/assets/img/conference-paa.webp" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68); transition: transform 0.9s, filter 0.6s;"/>
 <div style="position: absolute; inset: 0px; padding: 38px; display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
 <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.8; margin: 0px 0px 12px;">01</p>
@@ -67,7 +70,7 @@
 <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgb(244, 242, 238); padding-bottom: 3px; align-self: flex-start;">Découvrir</span>
 </div>
 </a>
-<a class="card" href="/workshop" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+<a class="card" href="/workshop" style="position: relative;  overflow: hidden; background: rgb(20, 18, 16); display: block;"><span aria-hidden="true" class="ar" style="display:block;padding-top:125.000%"></span>
 <img alt="" src="/capture-d-e-cran-2019-07-09-a-13-02-02-mrpx9uby-7fo2.webp" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.68); transition: transform 0.9s, filter 0.6s;"/>
 <div style="position: absolute; inset: 0px; padding: 38px; display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
 <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.8; margin: 0px 0px 12px;">02</p>
@@ -75,7 +78,7 @@
 <p style="font-size: clamp(14px, 1.33vw, 22px); line-height: 1.65; margin: 0px 0px 18px; opacity: 0.88; max-width: 320px;">Apprendre la lumière de studio, en groupe ou en tête-à-tête, en français ou en anglais.</p>
 <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgb(244, 242, 238); padding-bottom: 3px; align-self: flex-start;">Découvrir</span>
 </div>
-</a><a class="card" href="/lecon-de-photographie" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: rgb(20, 18, 16); display: block;">
+</a><a class="card" href="/lecon-de-photographie" style="position: relative;  overflow: hidden; background: rgb(20, 18, 16); display: block;"><span aria-hidden="true" class="ar" style="display:block;padding-top:125.000%"></span>
 <img alt="" src="/page-1-2-mrpwpo0j-tnu5.webp" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.68); transition: transform 0.9s, filter 0.6s;"/>
 <div style="position: absolute; inset: 0px; padding: 38px; display: flex; flex-direction: column; justify-content: flex-end; color: rgb(244, 242, 238);">
 <p style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.8; margin: 0px 0px 12px;">03</p>
