@@ -141,6 +141,10 @@ def build(name, lang):
                 ov = soup.new_tag('span', attrs={'class': 'soon-badge'})
                 ov.string = 'Bientôt disponible' if lang == 'fr' else 'Coming soon'
                 a.append(ov)
+    # Footer: prints not on sale yet
+    for t in soup.find_all(string=re.compile('exclusivement sur Saatchi Art|exclusively on Saatchi Art')):
+        t.replace_with(t.replace('Tirages en vente exclusivement sur Saatchi Art', 'Tirages bientôt disponibles sur Saatchi Art')
+                        .replace('Prints for sale exclusively on Saatchi Art', 'Prints coming soon on Saatchi Art'))
     # Home hero: tagline first, then kicker, CTA on its own line on mobile
     if name == 'index':
         hero = soup.find('section')
