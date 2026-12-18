@@ -143,6 +143,10 @@ def build(name, lang):
                 ov = soup.new_tag('span', attrs={'class': 'soon-badge'})
                 ov.string = 'Bientôt disponible' if lang == 'fr' else 'Coming soon'
                 a.append(ov)
+    _hd = soup.find('header')
+    if _hd is not None and 'position: sticky' in (_hd.get('style') or ''):
+        # same behaviour as every other page: the menu stays at the top while scrolling
+        _hd['style'] = _hd['style'].replace('position: sticky;', 'position: sticky; top: 0px;')
     if name in ('workshop', 'conference', 'lecon'):
         academy_pages.harmonise_nav(soup)
         if name == 'conference':
