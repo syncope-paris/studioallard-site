@@ -259,6 +259,9 @@ def build(name, lang):
     html = '<!DOCTYPE html>\n' + str(soup).replace('<!DOCTYPE html>', '', 1).lstrip()
     for rx, rep in IMG_MAP:
         html = rx.sub(rep, html)
+    for a_, b_ in (('Conférence-spectacle', 'Conférence'), ('conférence-spectacle', 'conférence'),
+                   ('Lecture-performance', 'Lecture'), ('lecture-performance', 'lecture')):
+        html = html.replace(a_, b_)
     p = file_for(name, lang)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(html)
