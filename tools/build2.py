@@ -345,7 +345,7 @@ SLIDE_JS = """(function(){var s=[].slice.call(document.querySelectorAll('.cs-sli
 function load(i){var im=s[i];if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
 var i=0;load(1);
 setInterval(function(){if(document.hidden)return;var n=(i+1)%s.length;if(!s[n].complete||!s[n].naturalWidth){load(n);return;}
-s[i].classList.remove('on');s[n].classList.add('on');i=n;load((n+1)%s.length);},6000);})();"""
+var o=i;s[o].classList.remove('top');s[n].classList.add('on','top');setTimeout(function(){s[o].classList.remove('on');},4100);i=n;load((n+1)%s.length);},6000);})();"""
 
 def coming_soon(lang):
     soup = BeautifulSoup(open(file_for('index', lang)).read(), 'lxml')
@@ -396,10 +396,11 @@ def coming_soon(lang):
     if d: d['content'] = 'Éditions Allard — tirages photographiques d’art de Pierre-Anthony Allard, bientôt disponibles.' if lang == 'fr' else 'Studio Allard editions — coming soon.'
     soup.head.append(soup.new_tag('meta', attrs={'name': 'robots', 'content': 'noindex'}))
     st = soup.new_tag('style'); st.string = """.cs-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#141210;display:flex;align-items:center;justify-content:center}
-.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 1.8s ease}
+.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 4s ease;z-index:0}
 .cs-hero img.on{opacity:1}
+.cs-hero img.top{z-index:1}
 @media (max-width:760px){.cs-hero img{object-position:var(--pos,50%) center}}
-.cs-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(10,8,7,.42),rgba(10,8,7,0) 100%),linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
+.cs-shade{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(10,8,7,.42),rgba(10,8,7,0) 100%),linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
 .cs-box{position:relative;z-index:2;color:#f4f2ee;text-align:center;padding:0 24px;max-width:900px;display:flex;flex-direction:column;align-items:center}\n.cs-kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;margin:0 0 22px;opacity:.85}\n.cs-title{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,7vw,104px);line-height:1.05}\n.cs-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,2vw,28px);line-height:1.4;margin:22px 0 0;max-width:640px;opacity:.92}\n.cs-soon{margin:40px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:13px 26px;border:1px solid rgba(244,242,238,.75);background:rgba(10,8,7,.25)}"""
     soup.head.append(st)
     sc = soup.new_tag('script'); sc.string = SLIDE_JS; soup.body.append(sc)
