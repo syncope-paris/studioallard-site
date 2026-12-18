@@ -84,8 +84,10 @@
   .subnav-wrap{padding-top:32px!important}
 }
 </style><meta content="noindex" name="robots"/><style>.cs-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#141210;display:flex;align-items:center;justify-content:center}
-.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
-.cs-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
+.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 1.8s ease}
+.cs-hero img.on{opacity:1}
+@media (max-width:760px){.cs-hero img{object-position:var(--pos,50%) center}}
+.cs-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(10,8,7,.42),rgba(10,8,7,0) 100%),linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
 .cs-box{position:relative;z-index:2;color:#f4f2ee;text-align:center;padding:0 24px;max-width:900px;display:flex;flex-direction:column;align-items:center}
 .cs-kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;margin:0 0 22px;opacity:.85}
 .cs-title{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,7vw,104px);line-height:1.05}
@@ -104,7 +106,7 @@
 <a href="/en/editions" hreflang="en" lang="en" style="font-weight: 400; opacity: 0.55;">EN</a>
 </span>
 </nav>
-</header><section class="cs-hero"><img alt="" src="/assets/editions/elephant.webp"/><div class="cs-shade"></div><div class="cs-box"><p class="cs-kicker">Tirages d’art · En vente sur Saatchi Art</p><h1 class="cs-title">Éditions Allard</h1><p class="cs-tag">Le tirage photographique d’art, signé et numéroté, à faire entrer dans votre collection.</p><p class="cs-soon">Bientôt disponible</p></div></section><footer style="margin-top: auto; color: rgb(207, 201, 191); padding: 70px 44px 40px; background-color: rgb(117, 17, 17);">
+</header><section class="cs-hero"><img alt="" class="cs-slide on" fetchpriority="high" src="/assets/editions/elephant.webp" style="--pos:50%"/><img alt="" class="cs-slide" data-src="/assets/slides/avion.webp" style="--pos:61%"/><img alt="" class="cs-slide" data-src="/assets/slides/nageuses.webp" style="--pos:50%"/><img alt="" class="cs-slide" data-src="/assets/slides/monaco.webp" style="--pos:38%"/><img alt="" class="cs-slide" data-src="/assets/slides/concorde.webp" style="--pos:50%"/><img alt="" class="cs-slide" data-src="/assets/slides/desert.webp" style="--pos:19%"/><img alt="" class="cs-slide" data-src="/assets/slides/caddie.webp" style="--pos:12%"/><div class="cs-shade"></div><div class="cs-box"><p class="cs-kicker">Tirages d’art · En vente sur Saatchi Art</p><h1 class="cs-title">Éditions Allard</h1><p class="cs-tag">Le tirage photographique d’art, signé et numéroté, à faire entrer dans votre collection.</p><p class="cs-soon">Bientôt disponible</p></div></section><footer style="margin-top: auto; color: rgb(207, 201, 191); padding: 70px 44px 40px; background-color: rgb(117, 17, 17);">
 <div style="max-width: 1560px; margin: 0px auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start;">
 <div>
 <img alt="Studio Allard" src="/assets/logo.webp" style="height: 43px; width: 258px; display: block; filter: brightness(0) invert(1);"/>
@@ -131,4 +133,8 @@
 </div>
 <div style="max-width: 1560px; margin: 11px auto 0px; padding-top: 12px; border-top: 1px solid rgba(244, 242, 238, 0.12); font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; padding-bottom: 0px;">© 2026 Studio Allard — Pierre-Anthony Allard · Tirages bientôt disponibles sur Saatchi Art</div>
 </footer></div></div></div>
-<script>(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s, padding .3s';function f(){var on=window.scrollY>window.innerHeight*0.6;h.style.background=on?'rgba(20,18,16,.92)':'';h.classList.toggle('is-scrolled',on);}window.addEventListener('scroll',f,{passive:true});f();})();</script></body></html>
+<script>(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s, padding .3s';function f(){var on=window.scrollY>window.innerHeight*0.6;h.style.background=on?'rgba(20,18,16,.92)':'';h.classList.toggle('is-scrolled',on);}window.addEventListener('scroll',f,{passive:true});f();})();</script><script>(function(){var s=[].slice.call(document.querySelectorAll('.cs-slide'));if(s.length<2)return;
+function load(i){var im=s[i];if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
+var i=0;load(1);
+setInterval(function(){if(document.hidden)return;var n=(i+1)%s.length;if(!s[n].complete||!s[n].naturalWidth){load(n);return;}
+s[i].classList.remove('on');s[n].classList.add('on');i=n;load((n+1)%s.length);},6000);})();</script></body></html>

@@ -341,6 +341,12 @@ open(os.path.join(OUT, 'netlify.toml'), 'w').write("""[build]
 """)
 
 # Coming soon page for Éditions (built from the home page shell: header + footer)
+SLIDE_JS = """(function(){var s=[].slice.call(document.querySelectorAll('.cs-slide'));if(s.length<2)return;
+function load(i){var im=s[i];if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
+var i=0;load(1);
+setInterval(function(){if(document.hidden)return;var n=(i+1)%s.length;if(!s[n].complete||!s[n].naturalWidth){load(n);return;}
+s[i].classList.remove('on');s[n].classList.add('on');i=n;load((n+1)%s.length);},6000);})();"""
+
 def coming_soon(lang):
     soup = BeautifulSoup(open(file_for('index', lang)).read(), 'lxml')
     body = soup.body
@@ -350,7 +356,19 @@ def coming_soon(lang):
          'en': ('Fine art prints · Available on Saatchi Art', 'Éditions Allard',
                 'The fine art photographic print, signed and numbered, to bring into your collection.', 'Coming soon')}[lang]
     hero = soup.new_tag('section', attrs={'class': 'cs-hero'})
-    img = soup.new_tag('img', attrs={'src': '/assets/editions/elephant.webp', 'alt': ''})
+    # slideshow: elephant first, then the prints; --pos = horizontal focus used on narrow screens
+    SLIDES = [('/assets/editions/elephant.webp', '50%'), ('/assets/slides/avion.webp', '61%'),
+              ('/assets/slides/nageuses.webp', '50%'), ('/assets/slides/monaco.webp', '38%'),
+              ('/assets/slides/concorde.webp', '50%'), ('/assets/slides/desert.webp', '19%'),
+              ('/assets/slides/caddie.webp', '12%')]
+    imgs = []
+    for i, (src, pos) in enumerate(SLIDES):
+        a = {'alt': '', 'class': 'cs-slide' + (' on' if i == 0 else ''), 'style': f'--pos:{pos}'}
+        if i == 0:
+            a['src'] = src; a['fetchpriority'] = 'high'
+        else:
+            a['data-src'] = src
+        imgs.append(soup.new_tag('img', attrs=a))
     shade = soup.new_tag('div', attrs={'class': 'cs-shade'})
     box = soup.new_tag('div', attrs={'class': 'cs-box'})
     k = soup.new_tag('p', attrs={'class': 'cs-kicker'}); k.string = T[0]
@@ -358,7 +376,7 @@ def coming_soon(lang):
     tg = soup.new_tag('p', attrs={'class': 'cs-tag'}); tg.string = T[2]
     sn = soup.new_tag('p', attrs={'class': 'cs-soon'}); sn.string = T[3]
     box.extend([k, h1, tg, sn])
-    hero.extend([img, shade, box])
+    hero.extend(imgs + [shade, box])
     host = header.parent
     for ch in list(host.children):
         if ch is not header and ch is not footer:
@@ -378,10 +396,13 @@ def coming_soon(lang):
     if d: d['content'] = 'Éditions Allard — tirages photographiques d’art de Pierre-Anthony Allard, bientôt disponibles.' if lang == 'fr' else 'Studio Allard editions — coming soon.'
     soup.head.append(soup.new_tag('meta', attrs={'name': 'robots', 'content': 'noindex'}))
     st = soup.new_tag('style'); st.string = """.cs-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#141210;display:flex;align-items:center;justify-content:center}
-.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
-.cs-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
+.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 1.8s ease}
+.cs-hero img.on{opacity:1}
+@media (max-width:760px){.cs-hero img{object-position:var(--pos,50%) center}}
+.cs-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(10,8,7,.42),rgba(10,8,7,0) 100%),linear-gradient(180deg,rgba(10,8,7,.45),rgba(10,8,7,.15) 40%,rgba(10,8,7,.55))}
 .cs-box{position:relative;z-index:2;color:#f4f2ee;text-align:center;padding:0 24px;max-width:900px;display:flex;flex-direction:column;align-items:center}\n.cs-kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;margin:0 0 22px;opacity:.85}\n.cs-title{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,7vw,104px);line-height:1.05}\n.cs-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,2vw,28px);line-height:1.4;margin:22px 0 0;max-width:640px;opacity:.92}\n.cs-soon{margin:40px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:13px 26px;border:1px solid rgba(244,242,238,.75);background:rgba(10,8,7,.25)}"""
     soup.head.append(st)
+    sc = soup.new_tag('script'); sc.string = SLIDE_JS; soup.body.append(sc)
     # language switch on this page
     for a in soup.find_all('a', hreflang=True):
         a['href'] = ('/en/' if a['hreflang'] == 'en' else '/') + EDITIONS_SLUG
