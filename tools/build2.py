@@ -3,6 +3,8 @@ Usage: python3 build.py <rendered_dir> <site_assets_dir> <out_dir> [--with-editi
 """
 import os, re, sys, json, shutil
 from bs4 import BeautifulSoup, NavigableString
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import academy_pages
 
 REND, ASSETS, OUT = sys.argv[1:4]
 WITH_ED = '--with-editions' in sys.argv
@@ -141,6 +143,12 @@ def build(name, lang):
                 ov = soup.new_tag('span', attrs={'class': 'soon-badge'})
                 ov.string = 'Bientôt disponible' if lang == 'fr' else 'Coming soon'
                 a.append(ov)
+    if name in ('workshop', 'conference', 'lecon'):
+        academy_pages.harmonise_nav(soup)
+        if name == 'conference':
+            academy_pages.conference(soup, lang)
+        if name == 'workshop':
+            academy_pages.workshop(soup)
     # Footer: prints not on sale yet
     for t in soup.find_all(string=re.compile('exclusivement sur Saatchi Art|exclusively on Saatchi Art')):
         t.replace_with(t.replace('Tirages en vente exclusivement sur Saatchi Art', 'Tirages bientôt disponibles sur Saatchi Art')
