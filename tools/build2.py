@@ -345,7 +345,7 @@ SLIDE_JS = """(function(){var s=[].slice.call(document.querySelectorAll('.cs-sli
 function load(i){var im=s[i];if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
 var i=0;load(1);
 setInterval(function(){if(document.hidden)return;var n=(i+1)%s.length;if(!s[n].complete||!s[n].naturalWidth){load(n);return;}
-var o=i;s[o].classList.remove('top');s[n].classList.add('on','top');setTimeout(function(){s[o].classList.remove('on');},1900);i=n;load((n+1)%s.length);},4000);})();"""
+var o=i;s[o].classList.remove('top');s[n].classList.add('on','top');setTimeout(function(){s[o].classList.remove('on');},1900);i=n;load((n+1)%s.length);},6000);})();"""
 
 def coming_soon(lang):
     soup = BeautifulSoup(open(file_for('index', lang)).read(), 'lxml')
