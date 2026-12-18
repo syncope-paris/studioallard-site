@@ -78,7 +78,7 @@ def file_for(name, lang):
 
 
 EXTRA_CSS = open(os.path.join(os.path.dirname(__file__), 'mobile.css')).read()
-HEADER_JS = "(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s';function f(){h.style.background=window.scrollY>window.innerHeight*0.6?'rgba(20,18,16,.92)':'';}window.addEventListener('scroll',f,{passive:true});f();})();"
+HEADER_JS = "(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s, padding .3s';function f(){var on=window.scrollY>window.innerHeight*0.6;h.style.background=on?'rgba(20,18,16,.92)':'';h.classList.toggle('is-scrolled',on);}window.addEventListener('scroll',f,{passive:true});f();})();"
 LIGHTBOX_JS = open(os.path.join(os.path.dirname(__file__), 'lightbox.js')).read()
 
 
@@ -145,6 +145,8 @@ def build(name, lang):
     for t in soup.find_all(string=re.compile('exclusivement sur Saatchi Art|exclusively on Saatchi Art')):
         t.replace_with(t.replace('Tirages en vente exclusivement sur Saatchi Art', 'Tirages bientôt disponibles sur Saatchi Art')
                         .replace('Prints for sale exclusively on Saatchi Art', 'Prints coming soon on Saatchi Art'))
+    if name == 'index':
+        soup.body['class'] = (soup.body.get('class') or []) + ['page-home']
     # Home hero: tagline first, then kicker, CTA on its own line on mobile
     if name == 'index':
         hero = soup.find('section')

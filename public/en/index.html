@@ -63,8 +63,17 @@
 @media (max-width:760px){
   [style*="minmax(min(100%, 28vw)"]{gap:10px!important;background:transparent!important}
 }
+
+@media (min-width:761px){
+  .page-home header{padding:46px 44px 20px!important}
+  .page-home header.is-scrolled{padding:18px 44px!important}
+  .hero-tag{font-size:clamp(32px,3.1vw,58px)!important;max-width:860px!important}
+  .hero-kicker{font-size:13px!important}
+  .hero-cta{font-size:12px!important}
+  [style*="padding: clamp(120px"] p+p{font-size:clamp(24px,2.7vw,54px)!important}
+}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Studio Allard", "url": "https://studioallard.com/", "image": "https://studioallard.com/new-york-mrp6w59h-99eh.webp", "logo": "https://studioallard.com/assets/logo.webp", "description": "Studio Allard, le studio de Pierre-Anthony Allard, photographe du Studio Harcourt de 1984 à 2007 : workshops, cours particuliers et conférence-spectacle autour de la lumière du portrait.", "email": "pierre-anthony@studioallard.com", "telephone": "+33613840023", "areaServed": ["Paris", "Normandie", "France"], "founder": {"@type": "Person", "name": "Pierre-Anthony Allard", "jobTitle": "Photographe"}, "sameAs": ["https://www.facebook.com/pierreanthonyallardphotographe/", "https://instagram.com/pierreanthonyallard", "https://vimeo.com/user64439293", "https://www.linkedin.com/pub/pierre-anthony-allard/11/3b7/459", "https://medium.com/@pierreanthonyallard"]}</script></head>
-<body><h1 class="sr-only">Studio Allard — Pierre-Anthony Allard, photographer</h1>
+<body class="page-home"><h1 class="sr-only">Studio Allard — Pierre-Anthony Allard, photographer</h1>
 <div id="dc-root"><div class="sc-host" data-sc-name="index"><div style="min-height: 100vh; display: flex; flex-direction: column;">
 <header style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 44px; color: rgb(244, 242, 238);">
 <a aria-label="Studio Allard" href="/en/" style="display: flex; align-items: center;"><img alt="Studio Allard" src="/assets/logo.webp" style="height: 44px; width: 258px; display: block; filter: brightness(0) invert(1);"/></a>
@@ -147,4 +156,4 @@
 <div style="max-width: 1560px; margin: 11px auto 0px; padding-top: 12px; border-top: 1px solid rgba(244, 242, 238, 0.12); font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; padding-bottom: 0px;">© 2026 Studio Allard — Pierre-Anthony Allard · Prints coming soon on Saatchi Art</div>
 </footer></div></div></div>
 
-<script>(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s';function f(){h.style.background=window.scrollY>window.innerHeight*0.6?'rgba(20,18,16,.92)':'';}window.addEventListener('scroll',f,{passive:true});f();})();</script></body></html>
+<script>(function(){var h=document.querySelector('header');if(!h)return;h.style.transition='background .3s, padding .3s';function f(){var on=window.scrollY>window.innerHeight*0.6;h.style.background=on?'rgba(20,18,16,.92)':'';h.classList.toggle('is-scrolled',on);}window.addEventListener('scroll',f,{passive:true});f();})();</script></body></html>
