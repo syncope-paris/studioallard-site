@@ -357,8 +357,8 @@ def coming_soon(lang):
                 'The fine art photographic print, signed and numbered, to bring into your collection.', 'Coming soon')}[lang]
     hero = soup.new_tag('section', attrs={'class': 'cs-hero'})
     # slideshow: elephant first, then the prints; --pos = horizontal focus used on narrow screens
-    SLIDES = [('/assets/editions/elephant.webp', '50%'), ('/assets/slides/avion.webp', '61%'),
-              ('/assets/slides/nageuses.webp', '50%'), ('/assets/slides/monaco.webp', '38%'),
+    SLIDES = [('/assets/editions/elephant.webp', '50%'), 
+              ('/assets/slides/monaco.webp', '38%'),
               ('/assets/slides/concorde.webp', '50%'), ('/assets/slides/desert.webp', '19%'),
               ('/assets/slides/caddie.webp', '12%')]
     imgs = []
