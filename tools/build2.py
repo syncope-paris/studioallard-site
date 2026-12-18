@@ -131,7 +131,7 @@ def build(name, lang):
     for a in soup.find_all('a', href=re.compile('saatchiart')):
         a.decompose()
     # Home: Édition tile not clickable + Coming soon overlay
-    if name == 'index':
+    if False:  # Édition tile is a normal link again (the Éditions page itself says « Bientôt disponible »)
         for a in soup.find_all('a', class_='feat'):
             if a.get('href', '').endswith('/' + EDITIONS_SLUG):
                 a.name = 'div'
