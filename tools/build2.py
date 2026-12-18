@@ -345,7 +345,7 @@ SLIDE_JS = """(function(){var s=[].slice.call(document.querySelectorAll('.cs-sli
 function load(i){var im=s[i];if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}}
 var i=0;load(1);
 setInterval(function(){if(document.hidden)return;var n=(i+1)%s.length;if(!s[n].complete||!s[n].naturalWidth){load(n);return;}
-var o=i;s[o].classList.remove('top');s[n].classList.add('on','top');setTimeout(function(){s[o].classList.remove('on');},4100);i=n;load((n+1)%s.length);},6000);})();"""
+var o=i;s[o].classList.remove('top');s[n].classList.add('on','top');setTimeout(function(){s[o].classList.remove('on');},1900);i=n;load((n+1)%s.length);},4000);})();"""
 
 def coming_soon(lang):
     soup = BeautifulSoup(open(file_for('index', lang)).read(), 'lxml')
@@ -396,7 +396,7 @@ def coming_soon(lang):
     if d: d['content'] = 'Éditions Allard — tirages photographiques d’art de Pierre-Anthony Allard, bientôt disponibles.' if lang == 'fr' else 'Studio Allard editions — coming soon.'
     soup.head.append(soup.new_tag('meta', attrs={'name': 'robots', 'content': 'noindex'}))
     st = soup.new_tag('style'); st.string = """.cs-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#141210;display:flex;align-items:center;justify-content:center}
-.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 4s ease;z-index:0}
+.cs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);opacity:0;transition:opacity 1.8s ease;z-index:0}
 .cs-hero img.on{opacity:1}
 .cs-hero img.top{z-index:1}
 @media (max-width:760px){.cs-hero img{object-position:var(--pos,50%) center}}
